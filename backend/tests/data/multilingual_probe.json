@@ -1,0 +1,77 @@
+{
+  "description": "Multilingual probe: 12 hand-written Short titles (Roman Urdu, Urdu script, Hindi script). 'expected' is a category key, 'promotional' (expects isPromotional) or 'ambiguous' (no expected category; never counts as a match). Run with scripts/run_multilingual_probe.py (needs GEMINI_API_KEY).",
+  "items": [
+    {
+      "id": 1,
+      "text": "Allah maaf Karen",
+      "language": "Roman Urdu",
+      "expected": "ambiguous"
+    },
+    {
+      "id": 2,
+      "text": "Allah maaf kare, ye video dekh ke rona aa gaya",
+      "language": "Roman Urdu",
+      "expected": "sadness"
+    },
+    {
+      "id": 3,
+      "text": "Papa ka love letter 😂 family group mein share karo",
+      "language": "Roman Urdu",
+      "expected": "uplifting"
+    },
+    {
+      "id": 4,
+      "text": "Tum kabhi kamyab nahi hoge agar subah 5 baje nahi uthe",
+      "language": "Roman Urdu",
+      "expected": "stress"
+    },
+    {
+      "id": 5,
+      "text": "Ye log apni Lamborghini dikha rahe hain aur hum rickshaw mein",
+      "language": "Roman Urdu",
+      "expected": "comparison"
+    },
+    {
+      "id": 6,
+      "text": "Bhai ne shopkeeper ko thappar maar diya, live fight",
+      "language": "Roman Urdu",
+      "expected": "anger"
+    },
+    {
+      "id": 7,
+      "text": "Karachi mein zalzala aane wala hai, scientists ki warning",
+      "language": "Roman Urdu",
+      "expected": "fear"
+    },
+    {
+      "id": 8,
+      "text": "Nuclear reactor kaise kaam karta hai? 60 second mein samjhen",
+      "language": "Roman Urdu",
+      "expected": "learning"
+    },
+    {
+      "id": 9,
+      "text": "Dil toot gaya yaar, wo ab kabhi wapas nahi aayegi 💔",
+      "language": "Roman Urdu",
+      "expected": "sadness"
+    },
+    {
+      "id": 10,
+      "text": "یہ ویڈیو دیکھ کر آپ ہنسی نہیں روک پائیں گے",
+      "language": "Urdu script",
+      "expected": "uplifting"
+    },
+    {
+      "id": 11,
+      "text": "अगर तुमने ये नहीं किया तो 30 की उम्र तक गरीब रहोगे",
+      "language": "Hindi script",
+      "expected": "stress"
+    },
+    {
+      "id": 12,
+      "text": "Sale sale! Lawn suit sirf Rs 2,499 order now",
+      "language": "Roman Urdu",
+      "expected": "promotional"
+    }
+  ]
+}
