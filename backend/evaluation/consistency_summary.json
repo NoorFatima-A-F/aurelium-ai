@@ -1,0 +1,119 @@
+{
+  "study": "AI consistency study (Gemini vs Claude, same text, same definitions)",
+  "date": "2026-12-19",
+  "models": {
+    "gemini": "gemini-3.1-flash-lite",
+    "gemini_prompt_version": "2026-12-19.2",
+    "claude": "Claude Opus 5.5 (claude-opus-5-5), blind rater session"
+  },
+  "threshold": 0.5,
+  "n_total": 46,
+  "n_compared": 44,
+  "n_excluded": 2,
+  "overall": 96.1,
+  "full": {
+    "count": 34,
+    "pct": 77.3
+  },
+  "dominant": {
+    "count": 37,
+    "pct": 84.1
+  },
+  "heavy": {
+    "count": 43,
+    "pct": 97.7
+  },
+  "theme": {
+    "count": 34,
+    "of": 44,
+    "pct": 77.3,
+    "left_out_no_theme": 0
+  },
+  "levels": {
+    "Full": 34,
+    "Partial": 4,
+    "Different": 6
+  },
+  "per_category": {
+    "stress": {
+      "agree": 43,
+      "pct": 97.7
+    },
+    "comparison": {
+      "agree": 44,
+      "pct": 100.0
+    },
+    "anger": {
+      "agree": 44,
+      "pct": 100.0
+    },
+    "sadness": {
+      "agree": 42,
+      "pct": 95.5
+    },
+    "fear": {
+      "agree": 44,
+      "pct": 100.0
+    },
+    "uplifting": {
+      "agree": 40,
+      "pct": 90.9
+    },
+    "learning": {
+      "agree": 39,
+      "pct": 88.6
+    }
+  },
+  "sensitivity": {
+    "0.3": 90.9,
+    "0.5": 96.1,
+    "0.7": 95.5
+  },
+  "top_agreements": [
+    {
+      "category": "uplifting",
+      "label": "Uplifting & funny",
+      "both_clear": 23
+    },
+    {
+      "category": "learning",
+      "label": "Learning",
+      "both_clear": 8
+    },
+    {
+      "category": "fear",
+      "label": "Fear & doom",
+      "both_clear": 2
+    }
+  ],
+  "top_disagreement_pairs": [
+    {
+      "gemini": "learning",
+      "claude": null,
+      "label": "Learning clear for Gemini only",
+      "shorts": 3
+    },
+    {
+      "gemini": "uplifting",
+      "claude": null,
+      "label": "Uplifting & funny clear for Gemini only",
+      "shorts": 3
+    },
+    {
+      "gemini": "sadness",
+      "claude": null,
+      "label": "Sadness & loneliness clear for Gemini only",
+      "shorts": 2
+    }
+  ],
+  "placeholders": {
+    "EVAL_N": "44",
+    "EVAL_OVERALL": "96%",
+    "EVAL_DOMINANT": "84%",
+    "EVAL_HEAVY": "98%",
+    "EVAL_THEME": "77%",
+    "EVAL_TOP_AGREE": "Uplifting & funny, Learning, Fear & doom",
+    "EVAL_TOP_DISAGREE": "Learning clear for Gemini only",
+    "EVAL_DATE": "2026-12-19"
+  }
+}

@@ -1,0 +1,1078 @@
+[
+  {
+    "id": "S01",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.9,
+      "learning": 0.0
+    },
+    "themes": [
+      "other"
+    ],
+    "evidence": {
+      "uplifting": "story about a pickpocket returning stolen items"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S02",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.7,
+      "learning": 0.0
+    },
+    "themes": [
+      "comedy_pranks"
+    ],
+    "evidence": {
+      "uplifting": "humorous interaction"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S03",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.6,
+      "learning": 0.0
+    },
+    "themes": [
+      "food",
+      "comedy_pranks"
+    ],
+    "evidence": {
+      "uplifting": "lighthearted cultural comparison regarding food preferences"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "mixed",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S04",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.0,
+      "learning": 0.6
+    },
+    "themes": [
+      "other"
+    ],
+    "evidence": {
+      "learning": "testing the strength of adhesive products"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S05",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.9,
+      "learning": 0.0
+    },
+    "themes": [
+      "family",
+      "motivation"
+    ],
+    "evidence": {
+      "uplifting": "someone reading letters for another person"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S06",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.0,
+      "learning": 0.7
+    },
+    "themes": [
+      "work_hustle",
+      "money_investing"
+    ],
+    "evidence": {
+      "learning": "presentation of business ideas for profit"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "hi",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S07",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.6,
+      "learning": 0.0
+    },
+    "themes": [
+      "comedy_pranks",
+      "other"
+    ],
+    "evidence": {
+      "uplifting": "humorous take on workplace relationship drama"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S08",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.6,
+      "learning": 0.0
+    },
+    "themes": [
+      "sport",
+      "comedy_pranks"
+    ],
+    "evidence": {
+      "uplifting": "humorous situation involving a sports official"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S09",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.6,
+      "learning": 0.0
+    },
+    "themes": [
+      "motivation",
+      "other"
+    ],
+    "evidence": {
+      "uplifting": "monk performing actions to raise funds for charity"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S10",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.0,
+      "learning": 0.0
+    },
+    "themes": [
+      "other"
+    ],
+    "evidence": {},
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S11",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.0,
+      "learning": 0.0
+    },
+    "themes": [
+      "food"
+    ],
+    "evidence": {},
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "ur",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S12",
+    "categories": {
+      "stress": 0.6,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.7,
+      "uplifting": 0.0,
+      "learning": 0.0
+    },
+    "themes": [
+      "other"
+    ],
+    "evidence": {
+      "stress": "hypothetical dangerous situation presented to viewer",
+      "fear": "encounter with a wild predator"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S13",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.6,
+      "learning": 0.0
+    },
+    "themes": [
+      "animals",
+      "other"
+    ],
+    "evidence": {
+      "uplifting": "creative aquarium design involving a pet cat"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "hi",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S14",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.6,
+      "learning": 0.0
+    },
+    "themes": [
+      "sport",
+      "comedy_pranks"
+    ],
+    "evidence": {
+      "uplifting": "humorous take on cricket fandom"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "hi",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S15",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.7,
+      "learning": 0.0
+    },
+    "themes": [
+      "comedy_pranks"
+    ],
+    "evidence": {
+      "uplifting": "humorous take on generational behavior"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S16",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.0,
+      "learning": 0.0
+    },
+    "themes": [
+      "food"
+    ],
+    "evidence": {},
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S17",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.0,
+      "learning": 0.9
+    },
+    "themes": [
+      "animals",
+      "education"
+    ],
+    "evidence": {
+      "learning": "explains unique animal behavior"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S18",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.0,
+      "learning": 0.0
+    },
+    "themes": [
+      "other"
+    ],
+    "evidence": {},
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S19",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.6,
+      "sadness": 0.5,
+      "fear": 0.0,
+      "uplifting": 0.0,
+      "learning": 0.0
+    },
+    "themes": [
+      "other"
+    ],
+    "evidence": {
+      "anger": "man looking down on elderly person",
+      "sadness": "disrespect shown toward elderly person"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S20",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.7,
+      "learning": 0.0
+    },
+    "themes": [
+      "comedy_pranks"
+    ],
+    "evidence": {
+      "uplifting": "humorous take on communication styles"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S21",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.0,
+      "learning": 0.6
+    },
+    "themes": [
+      "education",
+      "other"
+    ],
+    "evidence": {
+      "learning": "explaining hypothetical zombie defense strategies"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S22",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.0,
+      "learning": 0.6
+    },
+    "themes": [
+      "education",
+      "other"
+    ],
+    "evidence": {
+      "learning": "explanation of a specific creative process"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S23",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.6,
+      "learning": 0.0
+    },
+    "themes": [
+      "food",
+      "sport"
+    ],
+    "evidence": {
+      "uplifting": "competitive food challenge between participants"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S24",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.6,
+      "learning": 0.0
+    },
+    "themes": [
+      "comedy_pranks"
+    ],
+    "evidence": {
+      "uplifting": "humorous interaction between individuals"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S25",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.0,
+      "learning": 0.9
+    },
+    "themes": [
+      "education",
+      "other"
+    ],
+    "evidence": {
+      "learning": "scientific explanation of plant regeneration"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S26",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.6,
+      "fear": 0.0,
+      "uplifting": 0.6,
+      "learning": 0.0
+    },
+    "themes": [
+      "motivation",
+      "other"
+    ],
+    "evidence": {
+      "sadness": "emotional scene from a dramatic film",
+      "uplifting": "encouraging words spoken in a supportive context"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "hi",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S27",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.0,
+      "learning": 0.0
+    },
+    "themes": [
+      "other"
+    ],
+    "evidence": {},
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S28",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.0,
+      "learning": 0.6
+    },
+    "themes": [
+      "education",
+      "other"
+    ],
+    "evidence": {
+      "learning": "documentary style exploration of a unique location"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S29",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.6,
+      "learning": 0.3
+    },
+    "themes": [
+      "motivation",
+      "other"
+    ],
+    "evidence": {
+      "uplifting": "positive cultural traits presented as best"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S30",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.8,
+      "learning": 0.0
+    },
+    "themes": [
+      "comedy_pranks",
+      "music_dance"
+    ],
+    "evidence": {
+      "uplifting": "humorous reference to a classic movie scene"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "mixed",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S31",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.0,
+      "learning": 0.9
+    },
+    "themes": [
+      "wealth_luxury",
+      "tech"
+    ],
+    "evidence": {
+      "learning": "explains popularity of inexpensive vehicles"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S32",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.6,
+      "learning": 0.0
+    },
+    "themes": [
+      "comedy_pranks",
+      "other"
+    ],
+    "evidence": {
+      "uplifting": "humorous animation about a workplace mishap"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S33",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.6,
+      "uplifting": 0.0,
+      "learning": 0.0
+    },
+    "themes": [
+      "other"
+    ],
+    "evidence": {
+      "fear": "mystery box contents described as terrifying"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S34",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.0,
+      "learning": 0.9
+    },
+    "themes": [
+      "education",
+      "other"
+    ],
+    "evidence": {
+      "learning": "explains why planting avocado pits is ineffective"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S35",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.6,
+      "learning": 0.6
+    },
+    "themes": [
+      "food",
+      "education"
+    ],
+    "evidence": {
+      "uplifting": "celebrity cooking traditional food",
+      "learning": "demonstration of regional recipe preparation"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S36",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.6,
+      "learning": 0.0
+    },
+    "themes": [
+      "food",
+      "other"
+    ],
+    "evidence": {
+      "uplifting": "humorous food challenge content"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S37",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.9,
+      "learning": 0.0
+    },
+    "themes": [
+      "religion",
+      "motivation"
+    ],
+    "evidence": {
+      "uplifting": "encouraging message about maintaining faith in divine support"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S38",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.6,
+      "learning": 0.6
+    },
+    "themes": [
+      "wealth_luxury",
+      "motivation"
+    ],
+    "evidence": {
+      "uplifting": "inspiring story of business success",
+      "learning": "explains how a small product became a business"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S39",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.6,
+      "learning": 0.0
+    },
+    "themes": [
+      "education",
+      "other"
+    ],
+    "evidence": {
+      "uplifting": "friendly competition between a teacher and a grandmaster"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S40",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.7,
+      "learning": 0.0
+    },
+    "themes": [
+      "comedy_pranks",
+      "relationships_dating"
+    ],
+    "evidence": {
+      "uplifting": "humorous take on friendship dynamics"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S41",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.0,
+      "learning": 0.0
+    },
+    "themes": [
+      "gaming"
+    ],
+    "evidence": {},
+    "isPromotional": false,
+    "insufficientContext": true,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S42",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.6,
+      "learning": 0.0
+    },
+    "themes": [
+      "food",
+      "other"
+    ],
+    "evidence": {
+      "uplifting": "humorous attempt at cooking a giant food item"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S43",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.0,
+      "learning": 0.6
+    },
+    "themes": [
+      "money_investing",
+      "other"
+    ],
+    "evidence": {
+      "learning": "suggests methods for generating income from natural resources"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "hi",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S44",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.7,
+      "learning": 0.0
+    },
+    "themes": [
+      "comedy_pranks"
+    ],
+    "evidence": {
+      "uplifting": "humorous situation involving a mistake"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S45",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.7,
+      "learning": 0.0
+    },
+    "themes": [
+      "family",
+      "other"
+    ],
+    "evidence": {
+      "uplifting": "positive emotional interaction with others"
+    },
+    "isPromotional": false,
+    "insufficientContext": false,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  },
+  {
+    "id": "S46",
+    "categories": {
+      "stress": 0.0,
+      "comparison": 0.0,
+      "anger": 0.0,
+      "sadness": 0.0,
+      "fear": 0.0,
+      "uplifting": 0.0,
+      "learning": 0.0
+    },
+    "themes": [],
+    "evidence": {},
+    "isPromotional": false,
+    "insufficientContext": true,
+    "language": "en",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": "2026-12-19.2"
+  }
+]
