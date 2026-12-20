@@ -1,0 +1,5 @@
+# Raw Short text from the developer's own feed: keep it local by default.
+# (Delete these lines if you decide to publish the inputs for reproducibility.)
+inputs.json
+claude_rater_packet.md
+*.tmp
