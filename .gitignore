@@ -19,3 +19,7 @@ __pycache__/
 *.pyc
 .venv/
 backend/.venv/
+.pytest_cache/
+.idea/
+.vscode/
+Thumbs.db
