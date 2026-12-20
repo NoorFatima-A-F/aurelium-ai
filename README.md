@@ -82,22 +82,23 @@ Many Shorts in our pilot feeds are in Roman Urdu (Urdu written in Latin letters)
 
 ## Quick start (Windows)
 
-You need Google Chrome and Python 3.9 or newer. The extension is already built in `extension\dist`.
+You need Google Chrome, Python 3.11 or newer (the tested package versions require it) and Node.js 20 or newer.
 
-1. **Get a free Gemini API key** at <https://aistudio.google.com/apikey>.
-2. **Add the key.** Open `backend\.env` in Notepad (if it does not exist yet, copy `backend\.env.example` to `backend\.env`) and set:
+1. **Build the extension.** In a terminal: `cd extension`, `npm install`, `npm run build`. This creates `extension\dist` (build output is not committed).
+2. **Get a free Gemini API key** at <https://aistudio.google.com/apikey>.
+3. **Add the key.** Open `backend\.env` in Notepad (if it does not exist yet, copy `backend\.env.example` to `backend\.env`) and set:
    ```
    GEMINI_API_KEY=your-key-here
    ```
-3. **Start the backend.** Double-click **`Start Aurelium AI.bat`**. The first run sets up Python packages and takes a minute or two. Keep the window open while you use the extension.
-4. **Load the extension.** Open `chrome://extensions`, switch on **Developer mode**, click **Load unpacked** and choose the `extension\dist` folder.
-5. **Refresh YouTube.** Reload any open YouTube tab and start scrolling Shorts.
+4. **Start the backend.** Double-click **`Start Aurelium AI.bat`**. The first run sets up Python packages and takes a minute or two. Keep the window open while you use the extension.
+5. **Load the extension.** Open `chrome://extensions`, switch on **Developer mode**, click **Load unpacked** and choose the `extension\dist` folder.
+6. **Refresh YouTube.** Reload any open YouTube tab and start scrolling Shorts.
 
 Check that the backend is running by opening <http://127.0.0.1:8787/health>. It shows the provider and model.
 
 **Test mode.** If no key is set, the backend runs in Test mode (`"provider": "mock"` in `/health`): it returns placeholder scores without calling Gemini, for development and offline demos. The popup shows "Test mode: placeholder scores, not saved to your report" and the Feed report shows a Test mode banner. Test mode results update the popup and can trigger the heads-up card, but they are **never saved to the Feed report**. After you add or remove the Gemini key and restart the backend, press **Start new session** in the popup so the session does not mix both modes.
 
-To rebuild the extension yourself: `cd extension`, `npm install`, `npm run build`.
+After changing the extension code, run `npm run build` again and press **Reload** on `chrome://extensions`.
 
 ### One key per user, and the free-tier pace
 
@@ -245,7 +246,7 @@ aurelium-ai/
 │   │   ├── storage/             settings
 │   │   └── types/               shared types and category list
 │   ├── tests/                   vitest
-│   └── dist/                    built extension (load this in Chrome)
+│   └── dist/                    built extension, created by npm run build (load this in Chrome)
 └── docs/
     ├── architecture.md
     ├── privacy.md
