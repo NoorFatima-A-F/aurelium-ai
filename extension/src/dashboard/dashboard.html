@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feed report · Aurelium AI</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">✦</span>
+        <div>
+          <h1>Aurelium AI <span class="sep" aria-hidden="true">·</span> <span class="h1-sub">Feed report</span></h1>
+          <p class="date" id="today-date"></p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn btn-danger" id="delete-btn">Delete my data</button>
+        <p class="sr-only" id="delete-status" role="status"></p>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- Panel 1 -->
+      <section class="panel panel-today" aria-labelledby="today-h">
+        <div class="panel-head">
+          <h2 id="today-h">Emotional mix of today's Shorts</h2>
+          <p class="pill" id="today-mix" hidden></p>
+        </div>
+        <p class="test-banner" id="test-banner" role="status" hidden>Test mode is on: placeholder scores are not saved, so they do not appear in this report.</p>
+        <div id="today-body">
+          <p class="muted">Loading…</p>
+        </div>
+      </section>
+
+      <!-- Panel 2 -->
+      <section class="panel panel-session" aria-labelledby="session-h">
+        <div class="panel-head">
+          <h2 id="session-h">This session</h2>
+        </div>
+        <div id="session-body" aria-live="polite">
+          <p class="muted">Loading…</p>
+        </div>
+      </section>
+
+      <!-- Panel 3 -->
+      <section class="panel panel-week" aria-labelledby="week-h">
+        <div class="panel-head stacked">
+          <h2 id="week-h">Last 7 days</h2>
+          <p class="panel-note">Share of analyzed Shorts with heavier content, per day</p>
+        </div>
+        <div class="week-grid">
+          <div id="week-chart" class="week-chart"></div>
+          <div class="week-compare">
+            <h3>This week vs last week</h3>
+            <div id="week-table"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel 4 -->
+      <details class="panel panel-details" id="details">
+        <summary><h2>Details</h2><span class="summary-hint">Themes, hourly activity and how the numbers are made</span></summary>
+        <div class="details-grid">
+          <section aria-labelledby="themes-h">
+            <h3 id="themes-h">Top content themes <span class="h3-note" id="themes-scope"></span></h3>
+            <div id="themes-body"></div>
+          </section>
+          <section aria-labelledby="hours-h">
+            <h3 id="hours-h">Hourly activity today</h3>
+            <div id="hours-body"></div>
+          </section>
+          <section class="method" aria-labelledby="method-h">
+            <h3 id="method-h">How these numbers are made</h3>
+            <dl class="defs">
+              <div><dt>Stress &amp; pressure</dt><dd>Worry or urgency about your own life (career, money, time, FOMO).</dd></div>
+              <div><dt>Comparison &amp; envy</dt><dd>Wealth, looks, lifestyle or achievement shown as a standard to measure yourself against.</dd></div>
+              <div><dt>Anger &amp; conflict</dt><dd>Outrage, arguments, insults, hostility, rage bait.</dd></div>
+              <div><dt>Sadness &amp; loneliness</dt><dd>Loss, grief, heartbreak, rejection, isolation.</dd></div>
+              <div><dt>Fear &amp; doom</dt><dd>Threats to the world or society — disasters, crime, alarming news, hopelessness.</dd></div>
+              <div><dt>Uplifting &amp; funny</dt><dd>Warm, funny, kind or inspiring.</dd></div>
+              <div><dt>Learning</dt><dd>Teaches a fact, skill or explanation.</dd></div>
+            </dl>
+            <p class="method-note">
+              Scores run from 0 to 1 on a rubric (0 absent · 0.3 hint · 0.6 clearly present · 0.9 main point);
+              a category counts from 0.5.
+            </p>
+            <p class="method-note">
+              Heavier content = any of the first five categories clearly present. Ads, Shorts without enough
+              information, Shorts that couldn't be analyzed and test-mode results are not counted.
+            </p>
+            <p class="method-note" id="sensitivity-line" hidden></p>
+            <p class="method-note" id="model-line"></p>
+          </section>
+        </div>
+      </details>
+    </main>
+
+    <footer class="foot">
+      Aurelium AI describes the content of the Shorts that appeared in your feed. It does not measure or judge you.
+      Daily logs stay in this browser and are deleted after 30 days.
+    </footer>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
