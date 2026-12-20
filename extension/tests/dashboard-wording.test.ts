@@ -27,19 +27,23 @@ describe("Most common heavier category wording", () => {
 
   it("2-way tie names both in HEAVY_KEYS order", () => {
     const f = insightFacts([...day(3, { fear: 1 }), ...day(3, { stress: 1 }), ...day(3)], [])!;
-    expect(largestText(f)).toBe("Stress or pressure and fear or doom content were tied: each in 3 of today's 9 Shorts.");
+    expect(largestText(f)).toBe(
+      "Stress or pressure and fear or doom content were tied: each in 3 of today's 9 Shorts.",
+    );
   });
 
   it("3-way tie lists a, b and c", () => {
     const f = insightFacts([...day(2, { fear: 1 }), ...day(2, { anger: 1 }), ...day(2, { stress: 1 }), ...day(3)], [])!;
     expect(largestText(f)).toBe(
-      "Stress or pressure, anger or conflict and fear or doom content were tied: each in 2 of today's 9 Shorts."
+      "Stress or pressure, anger or conflict and fear or doom content were tied: each in 2 of today's 9 Shorts.",
     );
   });
 
   it("tie with percentages", () => {
     const f = insightFacts([...day(13, { fear: 1 }), ...day(13, { stress: 1 }), ...day(18)], [])!;
-    expect(largestText(f)).toBe("Stress or pressure and fear or doom content were tied: each in 30% of today's 44 Shorts.");
+    expect(largestText(f)).toBe(
+      "Stress or pressure and fear or doom content were tied: each in 30% of today's 44 Shorts.",
+    );
   });
 
   it("none present", () => {
@@ -51,7 +55,9 @@ describe("Most common heavier category wording", () => {
     const past = [day(10, { anger: 1 }), day(10), day(20)]; // heavy 25%
     const f = insightFacts([...day(6, { stress: 1 }), ...day(6, { fear: 1 }), ...day(8)], past)!;
     const text = localSummary(f);
-    expect(text.startsWith("Stress or pressure and fear or doom content were tied: each in 30% of today's 20 Shorts.")).toBe(true);
+    expect(
+      text.startsWith("Stress or pressure and fear or doom content were tied: each in 30% of today's 20 Shorts."),
+    ).toBe(true);
     expect(text).toContain("Heavier content overall: higher than the 7 days before today (25%).");
     expect(text.endsWith(INSIGHT_DISCLAIMER)).toBe(true);
   });
@@ -100,10 +106,10 @@ describe("This session status rows", () => {
   it("empty session explains Shorts that were not analyzed", () => {
     expect(emptySessionLine(snap())).toBe("A session ends after 10 minutes without a new Short.");
     expect(emptySessionLine(snap({ missedCount: 3, adsSkipped: 1 }))).toBe(
-      "1 ad not counted. Couldn't analyze: 3 (backend offline or AI limit). A session ends after 10 minutes without a new Short."
+      "1 ad not counted. Couldn't analyze: 3 (backend offline or AI limit). A session ends after 10 minutes without a new Short.",
     );
     expect(emptySessionLine(snap({ waitingCount: 2, notAnalyzedCount: 1 }))).toBe(
-      "Waiting: 2 (AI limit reached, retrying automatically). Not enough information: 1. A session ends after 10 minutes without a new Short."
+      "Waiting: 2 (AI limit reached, retrying automatically). Not enough information: 1. A session ends after 10 minutes without a new Short.",
     );
   });
 });
@@ -130,7 +136,7 @@ describe("one name for the comparison period", () => {
   it("the weekly table's columns name their own dates", () => {
     expect(dayRange(["dailyLog_2026-12-14", "dailyLog_2026-12-20"])).toBe(
       `${new Date(2026, 11, 14).toLocaleDateString(undefined, { day: "numeric", month: "short" })} – ` +
-        `${new Date(2026, 11, 20).toLocaleDateString(undefined, { day: "numeric", month: "short" })}`
+        `${new Date(2026, 11, 20).toLocaleDateString(undefined, { day: "numeric", month: "short" })}`,
     );
   });
 });

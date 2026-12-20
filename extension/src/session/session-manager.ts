@@ -18,14 +18,7 @@ import {
   type InterventionState,
   type SessionSnapshot,
 } from "../types";
-import {
-  emptyCounts,
-  feedMix,
-  headsUpCheck,
-  isClear,
-  isHeavy,
-  sessionComparison,
-} from "./metrics";
+import { emptyCounts, feedMix, headsUpCheck, isClear, isHeavy, sessionComparison } from "./metrics";
 
 /** Max heads-up cards per session for each mode. */
 export const MAX_PROMPTS: Record<HeadsUpMode, number> = { off: 0, rare: 1, normal: 2 };
@@ -209,9 +202,7 @@ export class SessionManager {
 
   recordAnalyzed(categories: CategoryScores, now: number = Date.now()): string {
     this.touch(now);
-    const copy = Object.fromEntries(
-      CATEGORY_KEYS.map((k) => [k, categories[k] ?? 0])
-    ) as CategoryScores;
+    const copy = Object.fromEntries(CATEGORY_KEYS.map((k) => [k, categories[k] ?? 0])) as CategoryScores;
     this.s.items.push(copy);
     return this.s.sessionId;
   }

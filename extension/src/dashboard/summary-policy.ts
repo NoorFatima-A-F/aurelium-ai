@@ -27,9 +27,7 @@ export const SUMMARY_WORDING = 2;
 /** A cached entry that is well-formed and written with the current wording. */
 export function isCurrentCachedSummary(v: unknown): v is CachedSummary {
   const c = v as CachedSummary | null;
-  return (
-    !!c && typeof c.text === "string" && typeof c.analyzed === "number" && c.wording === SUMMARY_WORDING
-  );
+  return !!c && typeof c.text === "string" && typeof c.analyzed === "number" && c.wording === SUMMARY_WORDING;
 }
 
 /** Re-request only when today's analyzed count moved by at least this much... */

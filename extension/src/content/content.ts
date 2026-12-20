@@ -28,12 +28,7 @@ let monitoring = true;
 let orphaned = false;
 
 /** SW replies after which the same Short must not be sent again. */
-const FINAL_REASONS = new Set<LastResult["reason"]>([
-  "analyzed",
-  "duplicate",
-  "ad_skipped",
-  "insufficient_context",
-]);
+const FINAL_REASONS = new Set<LastResult["reason"]>(["analyzed", "duplicate", "ad_skipped", "insufficient_context"]);
 
 /** Fingerprint of the last Short sent successfully (skip repeats from DOM churn). */
 let lastSentFingerprint = "";
@@ -182,7 +177,7 @@ function setMonitoring(enabled: boolean): void {
 function onExtensionMessage(
   message: ExtensionMessage,
   _sender: chrome.runtime.MessageSender,
-  sendResponse: (response?: unknown) => void
+  sendResponse: (response?: unknown) => void,
 ): boolean {
   switch (message.type) {
     case "SHOW_HEADS_UP": {

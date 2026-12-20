@@ -71,7 +71,11 @@ function send(message: ExtensionMessage, tabId = 7): Promise<any> {
   return new Promise((resolve) => onMessage(message, { tab: { id: tabId } }, resolve));
 }
 
-function content(fp: string, text: string, extra: Partial<{ isSponsored: boolean; musicInfo: string; topComments: string[] }> = {}) {
+function content(
+  fp: string,
+  text: string,
+  extra: Partial<{ isSponsored: boolean; musicInfo: string; topComments: string[] }> = {},
+) {
   return send({
     type: "CONTENT_DETECTED",
     payload: { text, fingerprint: fp, isSponsored: false, ...extra },
@@ -121,7 +125,9 @@ describe("service worker pipeline", () => {
 
   it("analyzes a Short, logs it without text, and counts it", async () => {
     fetchMock.mockResolvedValueOnce(
-      okResponse(features({ categories: { ...features().categories, stress: 0.8 }, evidence: { stress: "deadline panic" } }))
+      okResponse(
+        features({ categories: { ...features().categories, stress: 0.8 }, evidence: { stress: "deadline panic" } }),
+      ),
     );
     const r: LastResult = await content("yt-short-abc123", "My secret title", {
       musicInfo: "Artist - Song",
@@ -157,7 +163,14 @@ describe("service worker pipeline", () => {
   it("never stores Gemini's evidence phrases in any log entry", async () => {
     const cats = features().categories;
     fetchMock
-      .mockResolvedValueOnce(okResponse(features({ categories: { ...cats, fear: 0.9, anger: 0.7 }, evidence: { fear: "doom headline", anger: "shouting match" } })))
+      .mockResolvedValueOnce(
+        okResponse(
+          features({
+            categories: { ...cats, fear: 0.9, anger: 0.7 },
+            evidence: { fear: "doom headline", anger: "shouting match" },
+          }),
+        ),
+      )
       .mockResolvedValueOnce(okResponse(features({ isPromotional: true, evidence: { stress: "buy now pressure" } })))
       .mockResolvedValueOnce(okResponse(features({ insufficientContext: true, evidence: { sadness: "sad emoji" } })));
     await content("ev1", "evidence one");
@@ -245,9 +258,7 @@ describe("service worker pipeline", () => {
   });
 
   it("never loses concurrent daily-log appends", async () => {
-    const results = await Promise.all(
-      Array.from({ length: 8 }, (_, i) => content(`c${i}`, `text ${i}`))
-    );
+    const results = await Promise.all(Array.from({ length: 8 }, (_, i) => content(`c${i}`, `text ${i}`)));
     expect(results.every((r) => r.reason === "analyzed")).toBe(true);
     expect(todayLog()).toHaveLength(8);
   });
@@ -366,8 +377,16 @@ describe("service worker pipeline", () => {
     const now = Date.now();
     await loadWorker(() => {
       sessionArea.data.aurSession = {
-        sessionId: "cap", sessionStartMs: now, lastItemAt: now, items: [], adsSkipped: 0, notAnalyzed: 0,
-        interventionState: "MONITORING", promptsThisSession: 0, lastPromptAt: null, requestCount: 200,
+        sessionId: "cap",
+        sessionStartMs: now,
+        lastItemAt: now,
+        items: [],
+        adsSkipped: 0,
+        notAnalyzed: 0,
+        interventionState: "MONITORING",
+        promptsThisSession: 0,
+        lastPromptAt: null,
+        requestCount: 200,
       };
     });
     expect((await content("cap1", "Over the cap")).reason).toBe("request_cap_reached");
@@ -408,7 +427,10 @@ describe("service worker pipeline", () => {
       fetchMock.mockResolvedValueOnce(okResponse(i < 4 ? features() : heavy));
       await content(`inj${i}`, `heavy ${i}`);
     }
-    expect(chrome.scripting.executeScript).toHaveBeenCalledWith({ target: { tabId: 7 }, files: ["content/content.js"] });
+    expect(chrome.scripting.executeScript).toHaveBeenCalledWith({
+      target: { tabId: 7 },
+      files: ["content/content.js"],
+    });
     expect(tabMessages.filter((m) => m.msg.type === "SHOW_HEADS_UP")).toHaveLength(1);
     const snap = await send({ type: "SESSION_SNAPSHOT_REQUEST" });
     expect(snap.payload).toMatchObject({ interventionState: "PROMPTED", promptsThisSession: 1 });
@@ -430,7 +452,9 @@ describe("service worker pipeline", () => {
 
   it("PREVIEW_HEADS_UP shows a sample card on the active Shorts tab and records nothing", async () => {
     const fromPopup = (message: ExtensionMessage) =>
-      new Promise<any>((resolve) => onMessage(message, { id: "abc", url: "chrome-extension://abc/popup/popup.html" }, resolve));
+      new Promise<any>((resolve) =>
+        onMessage(message, { id: "abc", url: "chrome-extension://abc/popup/popup.html" }, resolve),
+      );
     (chrome.tabs.query as any).mockResolvedValueOnce([{ id: 11, url: "https://www.youtube.com/watch?v=x" }]);
     expect(await fromPopup({ type: "PREVIEW_HEADS_UP" })).toEqual({ ok: false, reason: "not_shorts" });
     expect(tabMessages).toHaveLength(0);
@@ -547,7 +571,12 @@ describe("service worker retry queue (HTTP 429)", () => {
 
   it("re-queues once after a backend timeout (504), then gives up with backend_error", async () => {
     const gatewayTimeout = () =>
-      ({ ok: false, status: 504, headers: new Headers(), json: async () => ({ detail: "timed out" }) }) as unknown as Response;
+      ({
+        ok: false,
+        status: 504,
+        headers: new Headers(),
+        json: async () => ({ detail: "timed out" }),
+      }) as unknown as Response;
     fetchMock.mockResolvedValueOnce(gatewayTimeout());
     const r = await content("t1", "Slow one");
     expect(r).toMatchObject({ ok: false, reason: "rate_limited", detail: "Gemini was slow · will retry in 5s" });
@@ -597,7 +626,14 @@ describe("service worker retry queue (HTTP 429)", () => {
     await vi.advanceTimersByTimeAsync(60_000);
     await vi.waitFor(() => expect(todayLog()).toHaveLength(8));
     expect(sentTexts().slice(1)).toEqual([
-      "queued 3", "queued 4", "queued 5", "queued 6", "queued 7", "queued 8", "oldest", "queued 1",
+      "queued 3",
+      "queued 4",
+      "queued 5",
+      "queued 6",
+      "queued 7",
+      "queued 8",
+      "oldest",
+      "queued 1",
     ]);
   });
 
@@ -694,7 +730,17 @@ describe("service worker retry queue (HTTP 429)", () => {
 
 describe("service worker init", () => {
   it("removes expired and legacy daily logs and raw fingerprints", async () => {
-    const valid = { timestamp: 1, sessionId: "s", isAd: false, insufficientContext: false, categories: {}, intensity: 0, themes: [], model: "", promptVersion: "" };
+    const valid = {
+      timestamp: 1,
+      sessionId: "s",
+      isAd: false,
+      insufficientContext: false,
+      categories: {},
+      intensity: 0,
+      themes: [],
+      model: "",
+      promptVersion: "",
+    };
     const legacy = { timestamp: 1, source: "youtube_shorts", impact: 0.4, rageBait: 0.1 };
     const today = localDateKey();
     await loadWorker(() => {
@@ -713,8 +759,18 @@ describe("service worker init", () => {
     expect((sessionArea.data["aurSession"] as any).sessionId).toEqual(expect.any(String));
   });
 
-  it("B4: removes Test-mode (model \"mock\") entries written by earlier versions", async () => {
-    const base = { timestamp: 1, sessionId: "s", isAd: false, insufficientContext: false, categories: { stress: 0.8 }, intensity: 0, themes: [], model: "gemini-x", promptVersion: "p" };
+  it('B4: removes Test-mode (model "mock") entries written by earlier versions', async () => {
+    const base = {
+      timestamp: 1,
+      sessionId: "s",
+      isAd: false,
+      insufficientContext: false,
+      categories: { stress: 0.8 },
+      intensity: 0,
+      themes: [],
+      model: "gemini-x",
+      promptVersion: "p",
+    };
     const today = localDateKey();
     await loadWorker(() => {
       local.data[today] = [{ ...base, model: "mock" }, base, { ...base, isAd: true, model: "mock" }];
@@ -725,7 +781,17 @@ describe("service worker init", () => {
   });
 
   it("strips evidence from entries stored by an earlier version", async () => {
-    const base = { timestamp: 1, sessionId: "s", isAd: false, insufficientContext: false, categories: { stress: 0.8 }, intensity: 0, themes: [], model: "m", promptVersion: "p" };
+    const base = {
+      timestamp: 1,
+      sessionId: "s",
+      isAd: false,
+      insufficientContext: false,
+      categories: { stress: 0.8 },
+      intensity: 0,
+      themes: [],
+      model: "m",
+      promptVersion: "p",
+    };
     const today = localDateKey();
     await loadWorker(() => {
       local.data[today] = [{ ...base, evidence: { stress: "old cue" } }, base];

@@ -193,7 +193,7 @@ export function showHeadsUp(info: HeadsUpInfo, onAction: (action: HeadsUpAction)
   actions.append(
     mkButton("See my feed summary", "open_report", true),
     mkButton("OK", "ok"),
-    mkButton("Not this session", "mute_session")
+    mkButton("Not this session", "mute_session"),
   );
   card.appendChild(actions);
   root.appendChild(card);

@@ -31,7 +31,7 @@ function $(id: string): HTMLElement {
 function el<K extends keyof HTMLElementTagNameMap>(
   tag: K,
   text?: string,
-  className?: string
+  className?: string,
 ): HTMLElementTagNameMap[K] {
   const node = document.createElement(tag);
   if (text !== undefined) node.textContent = text;
@@ -80,8 +80,12 @@ const SITE_TEXT: Record<SiteKind, string> = {
 function isSnapshot(p: unknown): p is SessionSnapshot {
   const s = p as SessionSnapshot | null;
   return (
-    !!s && typeof s.analyzedCount === "number" && typeof s.heavyCount === "number" &&
-    !!s.categoryCounts && typeof s.categoryCounts === "object" && typeof s.adsSkipped === "number"
+    !!s &&
+    typeof s.analyzedCount === "number" &&
+    typeof s.heavyCount === "number" &&
+    !!s.categoryCounts &&
+    typeof s.categoryCounts === "object" &&
+    typeof s.adsSkipped === "number"
   );
 }
 
@@ -179,7 +183,7 @@ function renderBackend(health: HealthResponse | null): void {
     dd.textContent = "Offline · run Start Aurelium AI.bat";
     dd.className = "err";
     dd.title =
-      "The local backend is not answering. Double-click \"Start Aurelium AI.bat\" in the Aurelium AI folder, then reopen this popup.";
+      'The local backend is not answering. Double-click "Start Aurelium AI.bat" in the Aurelium AI folder, then reopen this popup.';
   }
   $("test-badge").hidden = !(health && health.provider === "mock");
 }
@@ -226,7 +230,7 @@ function renderSession(s: SessionSnapshot | null): void {
   const mix = el("p", undefined, "stat-line");
   mix.append(
     "Feed mix: ",
-    s.feedMix ? el("strong", FEED_MIX_LABELS[s.feedMix]) : el("span", `needs ${MIN_ITEMS_FOR_MIX} Shorts`, "sub")
+    s.feedMix ? el("strong", FEED_MIX_LABELS[s.feedMix]) : el("span", `needs ${MIN_ITEMS_FOR_MIX} Shorts`, "sub"),
   );
   body.append(mix);
 
@@ -256,7 +260,7 @@ function renderSession(s: SessionSnapshot | null): void {
     const p = el("p", undefined, "compare");
     p.append(
       el("strong", `${label}: `),
-      `${c.firstCount} of first ${c.windowSize} → ${c.lastCount} of last ${c.windowSize}`
+      `${c.firstCount} of first ${c.windowSize} → ${c.lastCount} of last ${c.windowSize}`,
     );
     body.append(p);
   }

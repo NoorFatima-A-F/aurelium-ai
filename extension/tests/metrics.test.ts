@@ -142,7 +142,10 @@ describe("test-mode entries (model 'mock') never count", () => {
   });
 
   it("sensitivity ignores them", () => {
-    const rows = sensitivity([entry({ categories: scores({ anger: 0.9 }) }), mock({ categories: scores({ fear: 0.9 }) })]);
+    const rows = sensitivity([
+      entry({ categories: scores({ anger: 0.9 }) }),
+      mock({ categories: scores({ fear: 0.9 }) }),
+    ]);
     expect(rows[1].counts.fear).toBe(0);
     expect(rows[1].ranking).toEqual(["anger"]);
   });
@@ -336,7 +339,11 @@ describe("local dates", () => {
       "aur_settings",
       "aurSummary_2020-01-01",
     ];
-    expect(expiredKeys(keys, today).sort()).toEqual(["aurSummary_2020-01-01", "dailyLog_2025-01-01", "dailyLog_2026-11-18"]);
+    expect(expiredKeys(keys, today).sort()).toEqual([
+      "aurSummary_2020-01-01",
+      "dailyLog_2025-01-01",
+      "dailyLog_2026-11-18",
+    ]);
   });
 });
 
@@ -357,12 +364,7 @@ describe("pastShares (pooled previous 7 days)", () => {
 
   it("pools counts over all days (a busy day weighs more than a quiet one)", () => {
     // day 1: 90 Shorts, 9 stress (10%); day 2: 10 Shorts, 10 stress (100%); day 3: 0 of 100
-    const past = pastShares([
-      [...day(9, { stress: 1 }), ...day(81)],
-      day(10, { stress: 1 }),
-      day(100),
-      [],
-    ])!;
+    const past = pastShares([[...day(9, { stress: 1 }), ...day(81)], day(10, { stress: 1 }), day(100), []])!;
     expect(past.daysWithData).toBe(3);
     expect(past.analyzed).toBe(200);
     expect(past.shares.stress).toBeCloseTo(19 / 200); // pooled, not the 36.7% mean of daily shares
@@ -387,7 +389,11 @@ describe("insightFacts", () => {
   });
 
   it("excludes ads and insufficient-context Shorts from n", () => {
-    const today = [...day(20), entry({ isAd: true, categories: scores({ stress: 1 }) }), entry({ insufficientContext: true })];
+    const today = [
+      ...day(20),
+      entry({ isAd: true, categories: scores({ stress: 1 }) }),
+      entry({ insufficientContext: true }),
+    ];
     const f = insightFacts(today, [])!;
     expect(f.n).toBe(20);
     expect(f.largest).toBeNull();
@@ -399,7 +405,10 @@ describe("insightFacts", () => {
   });
 
   it("line 1: largest heavier category by count; ties named in fixed order; none when 0", () => {
-    const f = insightFacts([...day(3, { fear: 1 }), ...day(3, { comparison: 1 }), ...day(5, { uplifting: 1 }), ...day(9)], [])!;
+    const f = insightFacts(
+      [...day(3, { fear: 1 }), ...day(3, { comparison: 1 }), ...day(5, { uplifting: 1 }), ...day(9)],
+      [],
+    )!;
     // comparison before fear; both are named
     expect(f.largest).toEqual({ key: "comparison", count: 3, share: 3 / 20, tied: ["comparison", "fear"] });
     const none = insightFacts(day(12, { uplifting: 0.9, learning: 0.6 }), [])!;
@@ -420,7 +429,10 @@ describe("insightFacts", () => {
   });
 
   it("line 1: a 3-way tie names all tied keys in HEAVY_KEYS order, even if entered in another order", () => {
-    const f = insightFacts([...day(2, { fear: 1 }), ...day(2, { anger: 1 }), ...day(2, { stress: 1 }), ...day(1, { sadness: 1 }), ...day(3)], [])!;
+    const f = insightFacts(
+      [...day(2, { fear: 1 }), ...day(2, { anger: 1 }), ...day(2, { stress: 1 }), ...day(1, { sadness: 1 }), ...day(3)],
+      [],
+    )!;
     expect(f.largest?.tied).toEqual(["stress", "anger", "fear"]);
     expect(f.largest?.key).toBe("stress");
     expect(f.largest?.count).toBe(2);
@@ -431,7 +443,10 @@ describe("insightFacts", () => {
     const two = insightFacts([...day(6, { stress: 1 }), ...day(6, { fear: 1 }), ...day(8)], past)!;
     expect(two.largest?.tied).toEqual(["stress", "fear"]);
     expect(two.comparison).toEqual({ subject: "heavy", today: 0.6, past: 0.25, direction: "higher" });
-    const three = insightFacts([...day(5, { stress: 1 }), ...day(5, { comparison: 1 }), ...day(5, { sadness: 1 }), ...day(5)], past)!;
+    const three = insightFacts(
+      [...day(5, { stress: 1 }), ...day(5, { comparison: 1 }), ...day(5, { sadness: 1 }), ...day(5)],
+      past,
+    )!;
     expect(three.largest?.tied).toEqual(["stress", "comparison", "sadness"]);
     expect(three.comparison?.subject).toBe("heavy");
     expect(three.comparison?.today).toBeCloseTo(0.75);
@@ -441,8 +456,15 @@ describe("insightFacts", () => {
   });
 
   it("excludes test-mode (model 'mock') entries from n and every fact", () => {
-    const mock = (partial: Partial<CategoryScores>) => entry({ model: "mock", categories: scores(partial), themes: ["food"] });
-    const today = [...day(3, { sadness: 1 }), mock({ fear: 1 }), mock({ fear: 1 }), mock({ fear: 1 }), mock({ fear: 1 })];
+    const mock = (partial: Partial<CategoryScores>) =>
+      entry({ model: "mock", categories: scores(partial), themes: ["food"] });
+    const today = [
+      ...day(3, { sadness: 1 }),
+      mock({ fear: 1 }),
+      mock({ fear: 1 }),
+      mock({ fear: 1 }),
+      mock({ fear: 1 }),
+    ];
     const f = insightFacts(today, [])!;
     expect(f.n).toBe(3);
     expect(f.largest).toEqual({ key: "sadness", count: 3, share: 1, tied: ["sadness"] });
@@ -454,7 +476,12 @@ describe("insightFacts", () => {
     const today = [...day(10, { stress: 1 }), ...day(10)];
     expect(insightFacts(today.slice(0, 19), quietWeek)!.comparison).toBeNull();
     expect(insightFacts(today, [day(40), day(40)])!.comparison).toBeNull();
-    expect(insightFacts(today, quietWeek)!.comparison).toEqual({ subject: "stress", today: 0.5, past: 0, direction: "higher" });
+    expect(insightFacts(today, quietWeek)!.comparison).toEqual({
+      subject: "stress",
+      today: 0.5,
+      past: 0,
+      direction: "higher",
+    });
   });
 
   it("line 2: higher / lower / about_same with a 5-point margin", () => {
@@ -577,7 +604,11 @@ describe("sensitivity", () => {
   });
 
   it("is stable when the scores are far from every cut-off", () => {
-    const rows = sensitivity([...day(5, { comparison: 0.9 }), ...day(2, { sadness: 0.9 }), ...day(5, { uplifting: 0.1 })]);
+    const rows = sensitivity([
+      ...day(5, { comparison: 0.9 }),
+      ...day(2, { sadness: 0.9 }),
+      ...day(5, { uplifting: 0.1 }),
+    ]);
     expect(rows.every((r) => r.sameAsDefault)).toBe(true);
     expect(rows[0].ranking).toEqual(["comparison", "sadness"]);
   });

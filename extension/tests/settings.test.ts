@@ -53,9 +53,7 @@ describe("settings", () => {
     const s = normalizeSettings({ enabled: "no", backendUrl: "javascript:alert(1)" });
     expect(s.enabled).toBe(DEFAULT_SETTINGS.enabled);
     expect(s.backendUrl).toBe(DEFAULT_SETTINGS.backendUrl);
-    expect(normalizeSettings({ backendUrl: "http://localhost:8787/" }).backendUrl).toBe(
-      "http://localhost:8787"
-    );
+    expect(normalizeSettings({ backendUrl: "http://localhost:8787/" }).backendUrl).toBe("http://localhost:8787");
     expect(normalizeSettings("garbage")).toEqual(DEFAULT_SETTINGS);
   });
 

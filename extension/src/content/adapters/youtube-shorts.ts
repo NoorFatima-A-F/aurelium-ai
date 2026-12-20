@@ -25,14 +25,11 @@ export interface ExtractionResult {
   topComments?: string[];
 }
 
-//  URL helpers 
+//  URL helpers
 
 /** Whether the current URL is a YouTube Shorts URL. */
 export function isYouTubeShorts(): boolean {
-  return (
-    window.location.hostname === "www.youtube.com" &&
-    window.location.pathname.startsWith("/shorts/")
-  );
+  return window.location.hostname === "www.youtube.com" && window.location.pathname.startsWith("/shorts/");
 }
 
 /** Extract the video ID from the current Shorts URL. Returns "" if not found. */
@@ -46,7 +43,7 @@ export function isYouTube(): boolean {
   return window.location.hostname === "www.youtube.com";
 }
 
-//  Fingerprint 
+//  Fingerprint
 
 /**
  * Primary dedup key = video ID from URL.
@@ -62,7 +59,7 @@ export function computeFingerprint(videoId: string, text: string): string {
   return hash.toString(16);
 }
 
-//  Text cleaning 
+//  Text cleaning
 
 const MAX_TEXT_CHARS = 800;
 
@@ -71,9 +68,21 @@ const MAX_TEXT_CHARS = 800;
  * If extraction returns only these words, treat as unavailable.
  */
 const UI_BLOCKLIST = new Set([
-  "comments", "subscribe", "like", "share", "follow",
-  "shorts", "youtube", "home", "explore", "notifications",
-  "search", "trending", "subscriptions", "library", "history",
+  "comments",
+  "subscribe",
+  "like",
+  "share",
+  "follow",
+  "shorts",
+  "youtube",
+  "home",
+  "explore",
+  "notifications",
+  "search",
+  "trending",
+  "subscriptions",
+  "library",
+  "history",
 ]);
 
 function isUsableText(text: string): boolean {
@@ -85,18 +94,15 @@ function isUsableText(text: string): boolean {
 
 function cleanTitle(raw: string): string {
   return raw
-    .replace(/^\(\d+\)\s*/, "")              // strip notification badge "(4) "
-    .replace(/\s*[-|]\s*YouTube\s*$/i, "")   // strip "- YouTube" suffix
+    .replace(/^\(\d+\)\s*/, "") // strip notification badge "(4) "
+    .replace(/\s*[-|]\s*YouTube\s*$/i, "") // strip "- YouTube" suffix
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, MAX_TEXT_CHARS);
 }
 
 function cleanText(raw: string): string {
-  return raw
-    .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, MAX_TEXT_CHARS);
+  return raw.replace(/\s+/g, " ").trim().slice(0, MAX_TEXT_CHARS);
 }
 
 /**
@@ -104,19 +110,21 @@ function cleanText(raw: string): string {
  * Examples caught: "6kLikes339kViews9 Oct2026", "1.2M views", "5 Sept 2026"
  */
 function stripEngagementMetadata(text: string): string {
-  return text
-    // Likes / views counts (e.g. "6kLikes", "1.2MLikes", "339kViews")
-    .replace(/[\d,.]+\s*[kKmMbB]?\s*likes?/gi, "")
-    .replace(/[\d,.]+\s*[kKmMbB]?\s*views?/gi, "")
-    // Dates concatenated without spaces ("9 Oct2026", "9Oct2026", "Sept 2026")
-    .replace(/\d{1,2}\s*(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\w*\s*\d{4}/gi, "")
-    .replace(/(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\w*\s*\d{4}/gi, "")
-    // Collapse leftover whitespace
-    .replace(/\s+/g, " ")
-    .trim();
+  return (
+    text
+      // Likes / views counts (e.g. "6kLikes", "1.2MLikes", "339kViews")
+      .replace(/[\d,.]+\s*[kKmMbB]?\s*likes?/gi, "")
+      .replace(/[\d,.]+\s*[kKmMbB]?\s*views?/gi, "")
+      // Dates concatenated without spaces ("9 Oct2026", "9Oct2026", "Sept 2026")
+      .replace(/\d{1,2}\s*(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\w*\s*\d{4}/gi, "")
+      .replace(/(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\w*\s*\d{4}/gi, "")
+      // Collapse leftover whitespace
+      .replace(/\s+/g, " ")
+      .trim()
+  );
 }
 
-//  Music extraction 
+//  Music extraction
 
 /**
  * The reel renderer for the Short currently on screen. YouTube now reuses a
@@ -165,13 +173,11 @@ function extractMusicFromYT(videoId: string): string {
     return (artist ? `${artist} - ${song}` : song).slice(0, 150);
   }
 
-  console.log(
-    `[AUR-YT]  No audio chip. Carousel chips: ${JSON.stringify(chips.map((c) => c.innerText.trim()))}`
-  );
+  console.log(`[AUR-YT]  No audio chip. Carousel chips: ${JSON.stringify(chips.map((c) => c.innerText.trim()))}`);
   return "";
 }
 
-//  Comment extraction 
+//  Comment extraction
 
 /**
  * Extract top comments from the YouTube comments panel.
@@ -184,18 +190,20 @@ function extractMusicFromYT(videoId: string): string {
  */
 function extractCommentsFromYtPanel(): string[] {
   const panel = document.querySelector<HTMLElement>(
-    'ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"]'
+    'ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"]',
   );
   if (!panel) return [];
 
-  const threads = Array.from(
-    panel.querySelectorAll<HTMLElement>("ytd-comment-thread-renderer")
-  );
+  const threads = Array.from(panel.querySelectorAll<HTMLElement>("ytd-comment-thread-renderer"));
   if (threads.length === 0) return [];
 
   // Lines to skip when parsing a thread's innerText
   const JUNK_LINES = new Set([
-    "reply", "show less", "read more", "add a comment", "comments",
+    "reply",
+    "show less",
+    "read more",
+    "add a comment",
+    "comments",
     "top is selected, so you'll see featured comments",
   ]);
   const TIMESTAMP_RE = /^\d+\s+(second|minute|hour|day|week|month|year)s?\s+ago$/i;
@@ -256,13 +264,10 @@ function extractCommentsFromYtPanel(): string[] {
     .map((c) => c.text);
 }
 
-//  Sponsored detection 
+//  Sponsored detection
 
 /** Ad containers / markers that only appear on sponsored Shorts. */
-const AD_ELEMENT_SELECTOR = [
-  "ytd-ad-slot-renderer",
-  "ytd-in-feed-ad-layout-renderer",
-].join(", ");
+const AD_ELEMENT_SELECTOR = ["ytd-ad-slot-renderer", "ytd-in-feed-ad-layout-renderer"].join(", ");
 
 /** Call-to-action labels used by Shorts ads. */
 const AD_CTA_LABELS = new Set(["visit advertiser", "shop now"]);
@@ -272,14 +277,12 @@ const AD_BADGE_CLASS_RE = /(^|[^a-z0-9])ad-badge/i;
 
 function hasAdBadgeClass(root: Element): boolean {
   const candidates = [root, ...Array.from(root.querySelectorAll('[class*="ad-badge"]'))];
-  return candidates.some((el) =>
-    Array.from(el.classList).some((cls) => AD_BADGE_CLASS_RE.test(cls))
-  );
+  return candidates.some((el) => Array.from(el.classList).some((cls) => AD_BADGE_CLASS_RE.test(cls)));
 }
 
 function hasAdCta(root: Element): boolean {
   const buttons = root.querySelectorAll<HTMLElement>(
-    "a, button, [role='button'], yt-button-view-model, ytd-button-renderer"
+    "a, button, [role='button'], yt-button-view-model, ytd-button-renderer",
   );
   for (const b of Array.from(buttons)) {
     const label = (b.innerText || b.textContent || b.getAttribute("aria-label") || "")
@@ -327,7 +330,7 @@ function djb2(text: string): string {
   return hash.toString(16);
 }
 
-//  Extraction 
+//  Extraction
 
 let lastDescriptionText = "";
 let lastDescriptionVideoId = "";
@@ -356,7 +359,7 @@ export function extractYouTubeShortsContent(): ExtractionResult {
 
   const videoId = getCurrentShortId();
 
-  //  0. Sponsored Short: no text needed, never analyzed 
+  //  0. Sponsored Short: no text needed, never analyzed
   if (isActiveReelSponsored()) {
     const reel = getActiveReel();
     const reelText = reel instanceof HTMLElement ? (reel.innerText ?? "").slice(0, 300) : "";
@@ -376,7 +379,7 @@ export function extractYouTubeShortsContent(): ExtractionResult {
 
   const parts: string[] = [];
 
-  //  1. document.title (most reliable) 
+  //  1. document.title (most reliable)
   if (document.title) {
     const title = cleanTitle(document.title);
     if (isUsableText(title)) {
@@ -384,7 +387,7 @@ export function extractYouTubeShortsContent(): ExtractionResult {
     }
   }
 
-  //  2. DOM title selectors (fallback/supplement if doc.title failed) 
+  //  2. DOM title selectors (fallback/supplement if doc.title failed)
   if (parts.length === 0) {
     const titleSelectors = [
       "yt-shorts-video-title-view-model",
@@ -403,7 +406,7 @@ export function extractYouTubeShortsContent(): ExtractionResult {
     }
   }
 
-  //  3. Description / caption (optional supplement) 
+  //  3. Description / caption (optional supplement)
   // yt-attributed-string and ytd-structured-description-content-renderer are
   // intentionally excluded (junk metadata / stale shared panel).
   const descSelectors = ["#description-inline-expander"];

@@ -95,9 +95,10 @@ export function computeShares(entries: DailyLogEntry[]): Shares {
     if (!any) neutralCount++;
   }
   const n = items.length;
-  const shares = Object.fromEntries(
-    CATEGORY_KEYS.map((k) => [k, n ? counts[k] / n : 0])
-  ) as Record<CategoryKey, number>;
+  const shares = Object.fromEntries(CATEGORY_KEYS.map((k) => [k, n ? counts[k] / n : 0])) as Record<
+    CategoryKey,
+    number
+  >;
   return {
     analyzed: n,
     adsSkipped: entries.filter((e) => e.isAd && !isTestEntry(e)).length,
@@ -187,9 +188,7 @@ export function headsUpCheck(items: CategoryScores[]): HeadsUpInfo | null {
   const info: HeadsUpInfo = { key, count, window: HEADS_UP_WINDOW };
   const firstFive = items.slice(0, 5);
   if (items.length >= 15) {
-    const firstCount = firstFive.filter((s) =>
-      key === "heavy" ? isHeavy(s) : isClear(s[key])
-    ).length;
+    const firstCount = firstFive.filter((s) => (key === "heavy" ? isHeavy(s) : isClear(s[key]))).length;
     if (firstCount < Math.round((count / HEADS_UP_WINDOW) * 5)) info.firstCount = firstCount;
   }
   return info;
@@ -235,10 +234,7 @@ export function pastShares(pastDays: DailyLogEntry[][]): PastShares | null {
     for (const k of CATEGORY_KEYS) counts[k] += s.counts[k];
     heavy += s.heavyCount;
   }
-  const shares = Object.fromEntries(CATEGORY_KEYS.map((k) => [k, counts[k] / analyzed])) as Record<
-    CategoryKey,
-    number
-  >;
+  const shares = Object.fromEntries(CATEGORY_KEYS.map((k) => [k, counts[k] / analyzed])) as Record<CategoryKey, number>;
   return { daysWithData, analyzed, shares, heavyShare: heavy / analyzed };
 }
 
@@ -320,7 +316,12 @@ export function insightFacts(today: DailyLogEntry[], pastDays: DailyLogEntry[][]
       const p = past.shares[largest.key];
       comparison = { subject: largest.key, today: largest.share, past: p, direction: direction(largest.share, p) };
     } else {
-      comparison = { subject: "heavy", today: s.heavyShare, past: past.heavyShare, direction: direction(s.heavyShare, past.heavyShare) };
+      comparison = {
+        subject: "heavy",
+        today: s.heavyShare,
+        past: past.heavyShare,
+        direction: direction(s.heavyShare, past.heavyShare),
+      };
     }
     // Whole points; the largest |change| wins, ties go to the first key in CATEGORY_KEYS order.
     let bestDiff = 0;

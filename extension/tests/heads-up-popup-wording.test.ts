@@ -7,10 +7,10 @@ import { headsUpTitle, PREVIEW_TAG } from "../src/content/heads-up-ui";
 describe("heads-up card title", () => {
   it("says 'analyzed Shorts' and uses the lower-case phrase, never the '&' label", () => {
     expect(headsUpTitle({ key: "heavy", count: 6, window: 10 })).toBe(
-      "Heads-up: 6 of your last 10 analyzed Shorts were heavier content"
+      "Heads-up: 6 of your last 10 analyzed Shorts were heavier content",
     );
     expect(headsUpTitle({ key: "fear", count: 7, window: 10 })).toBe(
-      "Heads-up: 7 of your last 10 analyzed Shorts were fear or doom content"
+      "Heads-up: 7 of your last 10 analyzed Shorts were fear or doom content",
     );
     const phrases = {
       stress: "stress or pressure",
@@ -36,7 +36,7 @@ describe("popup status line", () => {
     const { statusLine } = await import("../src/popup/popup");
     expect(statusLine({ waitingCount: 0, missedCount: 0, notAnalyzedCount: 0 })).toBe("");
     expect(statusLine({ waitingCount: 2, missedCount: 3, notAnalyzedCount: 1 })).toBe(
-      "Waiting: 2 · Couldn't analyze: 3 · Not enough information: 1"
+      "Waiting: 2 · Couldn't analyze: 3 · Not enough information: 1",
     );
     expect(statusLine({ waitingCount: 0, missedCount: 4, notAnalyzedCount: 0 })).toBe("Couldn't analyze: 4");
     // An older service worker without the new fields.

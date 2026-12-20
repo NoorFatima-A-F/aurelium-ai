@@ -229,9 +229,7 @@ async function cleanupStorage(): Promise<void> {
         continue;
       }
       // Test-mode entries (model "mock") written by earlier versions are removed too.
-      const valid = value.filter(
-        (e) => isCurrentEntry(e) && (e as DailyLogEntry).model !== "mock"
-      ) as DailyLogEntry[];
+      const valid = value.filter((e) => isCurrentEntry(e) && (e as DailyLogEntry).model !== "mock") as DailyLogEntry[];
       // Entries written before evidence stopped being persisted: drop the field.
       const hadEvidence = valid.some((e) => "evidence" in (e as object));
       const stripped = hadEvidence ? valid.map(stripEvidence) : valid;
@@ -241,9 +239,7 @@ async function cleanupStorage(): Promise<void> {
     if (toRemove.size) await chrome.storage.local.remove([...toRemove]);
     if (Object.keys(toSet).length) await chrome.storage.local.set(toSet);
     if (toRemove.size || Object.keys(toSet).length) {
-      console.log(
-        `[AUR SW] Storage cleanup: removed ${toRemove.size} key(s), trimmed ${Object.keys(toSet).length}`
-      );
+      console.log(`[AUR SW] Storage cleanup: removed ${toRemove.size} key(s), trimmed ${Object.keys(toSet).length}`);
     }
   });
 }
@@ -287,9 +283,7 @@ chrome.runtime.onInstalled.addListener(async () => {
     const tabs = await chrome.tabs.query({ url: ["https://www.youtube.com/*"] });
     for (const tab of tabs) {
       if (tab.id === undefined) continue;
-      chrome.scripting
-        .executeScript({ target: { tabId: tab.id }, files: ["content/content.js"] })
-        .catch(() => {});
+      chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["content/content.js"] }).catch(() => {});
     }
     console.log(`[AUR SW] Re-injected content script into ${tabs.length} open tab(s)`);
   } catch (err) {
@@ -339,8 +333,7 @@ export function buildEnrichedText(caption: string, musicInfo?: string, topCommen
   return parts.join("").slice(0, MAX_ENRICHED_CHARS);
 }
 
-const clamp01 = (v: unknown): number =>
-  typeof v === "number" && Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0;
+const clamp01 = (v: unknown): number => (typeof v === "number" && Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0);
 
 /** Validate and normalise a backend response; null when unusable. */
 function parseFeatures(raw: unknown): ContentFeatures | null {
@@ -348,9 +341,7 @@ function parseFeatures(raw: unknown): ContentFeatures | null {
   const r = raw as Record<string, unknown>;
   const cats = r.categories as Record<string, unknown> | undefined;
   if (!cats || typeof cats !== "object") return null;
-  const categories = Object.fromEntries(
-    CATEGORY_KEYS.map((k) => [k, clamp01(cats[k])])
-  ) as CategoryScores;
+  const categories = Object.fromEntries(CATEGORY_KEYS.map((k) => [k, clamp01(cats[k])])) as CategoryScores;
   const themes = (Array.isArray(r.themes) ? r.themes : [])
     .filter((t): t is ThemeKey => (THEME_KEYS as readonly string[]).includes(t as string))
     .slice(0, 2);
@@ -380,8 +371,7 @@ type BackendResult =
   | { ok: false; rateLimited: true; retryAfterS: number }
   | { ok: false; rateLimited?: false; timedOut?: boolean; error: string };
 
-const clampRetryAfter = (s: number): number =>
-  Math.min(RETRY_AFTER_MAX_S, Math.max(RETRY_AFTER_MIN_S, Math.round(s)));
+const clampRetryAfter = (s: number): number => Math.min(RETRY_AFTER_MAX_S, Math.max(RETRY_AFTER_MIN_S, Math.round(s)));
 
 /** Seconds to wait after a 429: Retry-After header, else JSON retryAfter, else 20 (1..120). */
 async function retryAfterSeconds(response: Response): Promise<number> {
@@ -708,7 +698,7 @@ async function analyzeShort(item: PendingShort, isRetry: boolean): Promise<LastR
     persistSession();
     await appendLogEntry(
       { ...baseEntry(sessionId, at), isAd: true, model: f.model, promptVersion: f.promptVersion },
-      item.generation
+      item.generation,
     );
     if (item.generation !== clearGeneration) return clearedResult();
     return reportResult(true, "ad_skipped", "promotional");
@@ -719,7 +709,7 @@ async function analyzeShort(item: PendingShort, isRetry: boolean): Promise<LastR
     persistSession();
     await appendLogEntry(
       { ...baseEntry(sessionId, at), insufficientContext: true, model: f.model, promptVersion: f.promptVersion },
-      item.generation
+      item.generation,
     );
     if (item.generation !== clearGeneration) return clearedResult();
     return reportResult(false, "insufficient_context");
@@ -748,7 +738,7 @@ async function analyzeShort(item: PendingShort, isRetry: boolean): Promise<LastR
 
 async function handleContent(
   payload: Extract<ExtensionMessage, { type: "CONTENT_DETECTED" }>["payload"],
-  sender: chrome.runtime.MessageSender
+  sender: chrome.runtime.MessageSender,
 ): Promise<LastResult> {
   if (!currentSettings.enabled) return reportResult(false, "paused");
   const now = Date.now();
@@ -840,10 +830,7 @@ async function clearSessionData(): Promise<void> {
   await chrome.storage.session.remove("aurLastResult").catch(() => {});
 }
 
-async function handleMessage(
-  message: ExtensionMessage,
-  sender: chrome.runtime.MessageSender
-): Promise<unknown> {
+async function handleMessage(message: ExtensionMessage, sender: chrome.runtime.MessageSender): Promise<unknown> {
   switch (message.type) {
     case "CONTENT_DETECTED":
       return handleContent(message.payload, sender);
@@ -901,9 +888,7 @@ async function handleMessage(
       resetAllState();
       await withStorageLock(async () => {
         const all = await chrome.storage.local.get(null);
-        const keys = Object.keys(all).filter(
-          (k) => k.startsWith("dailyLog_") || k.startsWith("aurSummary_")
-        );
+        const keys = Object.keys(all).filter((k) => k.startsWith("dailyLog_") || k.startsWith("aurSummary_"));
         if (keys.length) await chrome.storage.local.remove(keys);
       });
       await chrome.storage.session.remove("aurLastResult").catch(() => {});

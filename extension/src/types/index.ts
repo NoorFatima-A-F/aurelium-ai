@@ -8,25 +8,11 @@
 
 // ── Categories ──────────────────────────────────────────────────────────────
 
-export const CATEGORY_KEYS = [
-  "stress",
-  "comparison",
-  "anger",
-  "sadness",
-  "fear",
-  "uplifting",
-  "learning",
-] as const;
+export const CATEGORY_KEYS = ["stress", "comparison", "anger", "sadness", "fear", "uplifting", "learning"] as const;
 export type CategoryKey = (typeof CATEGORY_KEYS)[number];
 
 /** The five categories that make a Short count as "heavy". */
-export const HEAVY_KEYS: readonly CategoryKey[] = [
-  "stress",
-  "comparison",
-  "anger",
-  "sadness",
-  "fear",
-];
+export const HEAVY_KEYS: readonly CategoryKey[] = ["stress", "comparison", "anger", "sadness", "fear"];
 
 export const CATEGORY_LABELS: Record<CategoryKey, string> = {
   stress: "Stress & pressure",
@@ -269,7 +255,15 @@ export type ExtensionMessage =
  */
 export interface LastResult {
   ok: boolean;
-  reason: "analyzed" | "paused" | "duplicate" | "ad_skipped" | "insufficient_context" | "request_cap_reached" | "backend_error" | "rate_limited";
+  reason:
+    | "analyzed"
+    | "paused"
+    | "duplicate"
+    | "ad_skipped"
+    | "insufficient_context"
+    | "request_cap_reached"
+    | "backend_error"
+    | "rate_limited";
   detail?: string;
   at: number;
 }
