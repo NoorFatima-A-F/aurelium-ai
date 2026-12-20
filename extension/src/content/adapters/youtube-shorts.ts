@@ -162,7 +162,6 @@ function extractMusicFromYT(videoId: string): string {
     const text = chip.innerText.trim();
     if (!text.includes("\u00B7")) continue;
 
-    console.log(`[AUR-YT]  Audio chip: "${text}"`);
     if (text === lastMusicText && videoId !== lastMusicVideoId) return "";
     lastMusicText = text;
     lastMusicVideoId = videoId;
@@ -173,7 +172,6 @@ function extractMusicFromYT(videoId: string): string {
     return (artist ? `${artist} - ${song}` : song).slice(0, 150);
   }
 
-  console.log(`[AUR-YT]  No audio chip. Carousel chips: ${JSON.stringify(chips.map((c) => c.innerText.trim()))}`);
   return "";
 }
 
@@ -448,7 +446,6 @@ export function extractYouTubeShortsContent(): ExtractionResult {
   const musicInfo = extractMusicFromYT(videoId) || undefined;
   const rawComments = extractCommentsFromYtPanel();
 
-  if (musicInfo) console.log(`[AUR-YT]  Music: ${musicInfo}`);
   if (rawComments.length) console.log(`[AUR-YT]  Comments: ${rawComments.length}`);
 
   return {
