@@ -1,6 +1,6 @@
 # Local Windows/Mac/Linux requirements for running the backend on your own PC.
 # Unpinned minimums so pip picks versions that fit your Python (3.10+).
-# (requirements.txt keeps exact, tested pins for Docker / Cloud Run.)
+# (requirements.txt keeps the exact pins the test suite was run with.)
 fastapi>=0.111
 uvicorn>=0.29
 httpx>=0.27
