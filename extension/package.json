@@ -6,14 +6,22 @@
     "dev": "webpack --config webpack.config.js --watch --mode development",
     "build": "webpack --config webpack.config.js --mode production",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"tests/**/*.ts\""
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/chrome": "^0.0.268",
     "@types/node": "^20.14.0",
     "copy-webpack-plugin": "^12.0.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
     "ts-loader": "^9.5.1",
     "typescript": "^5.4.5",
+    "typescript-eslint": "^8.76.0",
     "vitest": "^1.6.0",
     "webpack": "^5.91.0",
     "webpack-cli": "^5.1.4"
