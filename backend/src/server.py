@@ -28,10 +28,13 @@ from __future__ import annotations
 
 import logging
 import os
+import re
+from typing import Optional
 
 from dotenv import load_dotenv
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 # Load .env before any provider reads env vars
 load_dotenv()
@@ -58,12 +61,64 @@ app = FastAPI(
     redoc_url=None,
 )
 
-# ── CORS ─────────────────────────────────────────────────────────────────────
-# Chrome extension origins (service worker + dashboard page) and localhost dev.
+# ── Who may call the API ─────────────────────────────────────────────────────
+# Only the Aurelium extension (its service worker and the Feed report page)
+# calls this backend, from a chrome-extension://<32 letters a-p> origin.
+#
+# Two layers, because CORS alone is not enough:
+#  1. CORS lets only extension pages READ responses.
+#  2. CORS does not stop a web page from SENDING a "simple" request (for example
+#     fetch(url, {method: "POST", mode: "no-cors", body: blob})). The server would
+#     still run it and spend the user's Gemini quota. So every POST to /api/*
+#     that carries a non-extension Origin is refused here, before any route or
+#     provider runs, and /api/* only accepts JSON bodies (a browser cannot send
+#     those cross-site without a CORS preflight, which layer 1 refuses).
+#
+# Requests without an Origin header (curl, scripts and tests on this computer)
+# are allowed: Origin is a browser mechanism and cannot restrict local programs.
+#
+# Optional: set AUR_EXTENSION_ID in backend/.env to accept only that one
+# extension ID (shown on chrome://extensions) instead of any extension.
+
+_EXTENSION_ID_RE = re.compile(r"[a-p]{32}")
+
+
+def extension_origin_pattern(extension_id: str = "") -> re.Pattern[str]:
+    """Regex (used with fullmatch) for the extension origins that may call the API."""
+    ext_id = extension_id.strip().lower()
+    if ext_id and _EXTENSION_ID_RE.fullmatch(ext_id):
+        return re.compile(rf"chrome-extension://{ext_id}")
+    if ext_id:
+        logger.warning("[AUR] Ignoring AUR_EXTENSION_ID: not a Chrome extension ID (32 letters a-p).")
+    return re.compile(r"chrome-extension://[a-p]{32}")
+
+
+EXTENSION_ORIGIN_RE = extension_origin_pattern(os.environ.get("AUR_EXTENSION_ID", ""))
+
+
+def origin_allowed(origin: Optional[str]) -> bool:
+    """No Origin (a local program) or the extension's origin. "null" and websites are refused."""
+    return origin is None or EXTENSION_ORIGIN_RE.fullmatch(origin) is not None
+
+
+@app.middleware("http")
+async def api_request_guard(request: Request, call_next):
+    if request.method == "POST" and request.url.path.startswith("/api/"):
+        origin = request.headers.get("origin")
+        if not origin_allowed(origin):
+            logger.warning("[AUR] Refused %s from origin %r", request.url.path, (origin or "")[:80])
+            return JSONResponse({"detail": "Origin not allowed"}, status_code=403)
+        media_type = request.headers.get("content-type", "").split(";")[0].strip().lower()
+        if media_type != "application/json":
+            return JSONResponse({"detail": "Content-Type must be application/json"}, status_code=415)
+    return await call_next(request)
+
+
+# Added after the guard, so CORS is the outer layer: it answers preflights and
+# adds CORS headers (only ever for the extension's origin).
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_origin_regex=r"chrome-extension://.*",
+    allow_origin_regex=EXTENSION_ORIGIN_RE.pattern,
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"],
     expose_headers=["Retry-After"],  # read by the extension on HTTP 429

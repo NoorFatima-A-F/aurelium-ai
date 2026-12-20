@@ -225,7 +225,7 @@ aurelium-ai/
 ├── backend/                     FastAPI backend (Python)
 │   ├── .env.example             settings template (GEMINI_API_KEY, GEMINI_RPM, AUR_DEBUG, PORT)
 │   ├── src/
-│   │   ├── server.py            app, CORS, /health
+│   │   ├── server.py            app, CORS + origin guard, /health
 │   │   ├── debug.py             privacy-safe logging (content only with AUR_DEBUG=1)
 │   │   ├── routes/              /api/analyze, /api/summary
 │   │   ├── services/            provider selection, daily summary (build_facts, post-check, template)

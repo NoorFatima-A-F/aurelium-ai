@@ -35,6 +35,8 @@ your browser  ──▶  backend on your own computer (127.0.0.1:8787)  ──�
 
 There is **no Aurelium server**. The project team never receives your data.
 
+Only the Aurelium extension can use the backend from your browser. Requests from websites are refused before anything is sent to Gemini, so another page you have open cannot use your key.
+
 **Google's terms apply to the text sent to Gemini.** The free tier of the Gemini API has different data terms from the paid tier. On the free tier, Google may use submitted content to improve its products. Please read Google's current [Gemini API terms](https://ai.google.dev/gemini-api/terms) and [privacy policy](https://policies.google.com/privacy) before you use Aurelium AI with a free key.
 
 For the daily summary, the backend sends Gemini **only facts computed by the code from numbers** (counts, shares, top theme names). No title, description or comment is part of that request. Gemini only rewords those facts, and a check in the code rejects any reply that adds numbers or talks about you rather than your feed; then a template is used instead.
