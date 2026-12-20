@@ -13,6 +13,23 @@ export interface CachedSummary {
   text: string;
   source: SummarySource;
   at: number;
+  /** SUMMARY_WORDING when the text was written; older entries have none. */
+  wording?: number;
+}
+
+/**
+ * Bump when the summary wording changes, so a summary cached earlier today is
+ * replaced at once instead of after 10 more Shorts.
+ * 2: the comparison period is called "the 7 days before today" (was "your past 7 days").
+ */
+export const SUMMARY_WORDING = 2;
+
+/** A cached entry that is well-formed and written with the current wording. */
+export function isCurrentCachedSummary(v: unknown): v is CachedSummary {
+  const c = v as CachedSummary | null;
+  return (
+    !!c && typeof c.text === "string" && typeof c.analyzed === "number" && c.wording === SUMMARY_WORDING
+  );
 }
 
 /** Re-request only when today's analyzed count moved by at least this much... */

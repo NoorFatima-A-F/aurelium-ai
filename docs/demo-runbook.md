@@ -28,7 +28,7 @@ For the presenter of the live demo. Every live step has a fallback. Setup detail
 1. **Scroll** Shorts at a normal pace (one every 5-10 seconds). Open the popup: "Shorts analyzed" goes up; point at the top categories and the last Short's status.
 2. **Gaps are expected.** If "Waiting" or "Couldn't analyze" appears, say: *"Only analyzed Shorts are counted. Waiting means the free AI limit was reached and the extension retries by itself."*
 3. **Heads-up card, said out loud:** *"The card appears only when 6 of the last 10 analyzed Shorts are heavier content. In a typical feed here that is rare: in our 19 December sample, heavier content was clearly present in only 4 of 44 Shorts. So I will show the card with the Preview button."* Press **Preview card** and point at the tag "Preview — not based on your feed"; nothing is recorded. If a real card appears on its own, show it and say that it is a real one.
-4. **Feed report:** "N Shorts analyzed today" and the note under it → AI summary → **Today at a glance** (Most common heavier category, Compared with your past 7 days, What changed most) → category rows. Read the disclaimer: *"This describes your feed, not your mental health."*
+4. **Feed report:** "N Shorts analyzed today" and the note under it → AI summary → **Today at a glance** (Most common heavier category, Compared with the 7 days before today, What changed most) → category rows. Read the disclaimer: *"This describes your feed, not your mental health."*
 
 ## Recovery
 

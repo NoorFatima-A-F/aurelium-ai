@@ -116,12 +116,12 @@ For a presentation, follow the [demo runbook](docs/demo-runbook.md): setup the d
   1. a Test mode banner, only when the backend is in Test mode;
   2. "N Shorts analyzed today" (plus ads and Shorts without enough information), the Feed mix, and the note "Only analyzed Shorts are counted. Shorts that appeared while the backend was offline or the AI limit was reached are not included.";
   3. the AI summary;
-  4. **Today at a glance:** Most common heavier category · Compared with your past 7 days · What changed most · Main themes · Lighter content;
+  4. **Today at a glance:** Most common heavier category · Compared with the 7 days before today · What changed most · Main themes · Lighter content;
   5. today's category rows (heavier content, lighter content, neutral / everyday) as counts ("31 of 82 · 38%"; percentages only from 20 Shorts). One Short can count in more than one category;
   6. This session, Last 7 days, and folded Details (themes, hourly activity, how the numbers are made).
 
   It also has the **Delete my data** button. The disclaimer "This describes your feed, not your mental health." is always on the page.
-- **AI summary:** the code computes the facts (`build_facts`); Gemini only rewords them (temperature 0, strict system prompt). A post-check rejects any reply that adds a number, uses "you"/"your" outside "your feed", "your Shorts" or "your past 7 days", explains or claims a cause ("because", "due to", "seems", "suggests", "makes", "causes", "affects", ...), predicts, advises, says "most"/"mostly" (except "most common"), uses a banned clinical or judgement word, or is longer than 60 words or 3 sentences. A rejected reply falls back to a template written in code from the same facts. The summary call never waits for a rate-limit slot, so it never delays the rating of Shorts. The code, not the model, adds the disclaimer.
+- **AI summary:** the code computes the facts (`build_facts`); Gemini only rewords them (temperature 0, strict system prompt). A post-check rejects any reply that adds a number, uses "you"/"your" outside "your feed" or "your Shorts", calls the comparison period anything but "the 7 days before today", says "watched" or "viewed", explains or claims a cause ("because", "due to", "seems", "suggests", "makes", "causes", "affects", ...), predicts, advises, says "most"/"mostly" (except "most common"), uses a banned clinical or judgement word, or is longer than 60 words or 3 sentences. A rejected reply falls back to a template written in code from the same facts. The summary call never waits for a rate-limit slot, so it never delays the rating of Shorts. The code, not the model, adds the disclaimer.
 - **Heads-up card:** a small card in the corner of YouTube (it never blocks the Short) when 6 of the last 10 analyzed Shorts were heavier content, for example: "Heads-up: 7 of your last 10 analyzed Shorts were comparison or envy content". Settings: Off, Rare (at most once per session) or Normal (at most twice per session, at least 10 minutes apart). "Not this session" mutes it for the rest of the session. There is no break timer.
 - **Preview card:** the **Preview card** button in the popup shows a sample heads-up card on the open YouTube Shorts tab, tagged "Preview — not based on your feed". It is not recorded: it does not change the session, the report or how many real cards are left. If the active tab is not a Shorts tab, the popup says "Open a YouTube Shorts tab to preview the card".
 
@@ -155,7 +155,8 @@ If a Short that ended as "Couldn't analyze" appears again and is then analyzed, 
 - **Ties:** all tied categories are named, in a fixed order (stress, comparison, anger, sadness, fear): "Stress or pressure and fear or doom content were tied: each in 3 of today's 9 Shorts."
 - If no heavier category is clearly present: "None of today's N Shorts clearly contained heavier content."
 - Under 20 analyzed Shorts the line shows counts only, no percentages.
-- "Compared with your past 7 days" compares that category with the past 7 days; when there is a tie it compares heavier content overall. "What changed most" names the category (any of the 7) whose share moved most compared with the past 7 days, if it moved by at least 10 percentage points; it needs 20 analyzed Shorts today and earlier days to compare with.
+- "Compared with the 7 days before today" compares that category with the 7 local days before today (today is not included); when there is a tie it compares heavier content overall. "What changed most" names the category (any of the 7) whose share moved most compared with those same 7 days, if it moved by at least 10 percentage points; it needs 20 analyzed Shorts today and earlier days to compare with.
+- The **Last 7 days** panel is a different window: it includes today. Its table compares it with the **previous 7 days**, and each column shows its dates.
 
 ---
 

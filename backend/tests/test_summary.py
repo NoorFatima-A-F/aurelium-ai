@@ -57,9 +57,9 @@ def test_facts_default_day():
     f = facts()
     assert f == {
         "largest_heavier_category": "41% of today's 82 Shorts contained stress or pressure content",
-        "compared_with_past_7_days": "higher than your past 7 days (28%)",
+        "compared_with_past_7_days": "higher than the 7 days before today (28%)",
         "themes": "the most common themes were work & hustle and money & investing",
-        "notable_change": "Uplifting & funny: 24% today, 5% on your past 7 days",
+        "notable_change": "Uplifting & funny: 24% today, 5% in the 7 days before today",
         "lighter_content": "uplifting or funny 24%, learning 11%",
     }
 
@@ -140,12 +140,12 @@ def test_tie_three_way_percent_fact_and_heavy_comparison():
         "sadness or loneliness content were tied: each in 25% of today's 44 Shorts"
     )
     assert d.facts["compared_with_past_7_days"] == (
-        "with heavier content overall higher than your past 7 days (30%)"
+        "with heavier content overall higher than the 7 days before today (30%)"
     )
     assert template_summary(r).startswith(
         "Stress or pressure, comparison or envy and sadness or loneliness "
         "content were tied: each in 25% of today's 44 Shorts, with heavier content overall "
-        "higher than your past 7 days (30%). "
+        "higher than the 7 days before today (30%). "
     )
     assert template_summary(r).endswith(DISCLAIMER)
 
@@ -154,7 +154,7 @@ def test_tie_heavy_share_is_capped_and_needs_weekly_heavy_share():
     base = dict(analyzed=20, categoryCounts={**ZERO, "anger": 5, "fear": 5}, heavyCount=99)
     capped = facts(weeklyHeavyShare=0.98, **base)     # min(99, 20) / 20 = 100% vs 98%
     assert capped["compared_with_past_7_days"] == (
-        "with heavier content overall about the same as your past 7 days (98%)"
+        "with heavier content overall about the same as the 7 days before today (98%)"
     )
     assert "compared_with_past_7_days" not in facts(weeklyHeavyShare=None, **base)
 
@@ -165,10 +165,10 @@ def test_single_winner_unchanged():
     assert d.facts["largest_heavier_category"] == (
         "41% of today's 82 Shorts contained stress or pressure content"
     )
-    assert d.facts["compared_with_past_7_days"] == "higher than your past 7 days (28%)"
+    assert d.facts["compared_with_past_7_days"] == "higher than the 7 days before today (28%)"
     assert template_summary(req()).startswith(
         "41% of today's 82 Shorts contained stress or pressure content, "
-        "higher than your past 7 days (28%). "
+        "higher than the 7 days before today (28%). "
     )
     # One more Short in a category is enough to break a tie.
     small = build_facts(req(analyzed=9, categoryCounts={**ZERO, "stress": 3, "fear": 4},
@@ -183,7 +183,7 @@ def test_single_winner_unchanged():
     "rewording",
     [
         "Stress or pressure and fear or doom content were tied, each appearing in "
-        "25% of today's 44 Shorts. Heavier content overall was higher than your past 7 days "
+        "25% of today's 44 Shorts. Heavier content overall was higher than the 7 days before today "
         "(30%). Uplifting or funny content was in 23% and learning content in 9%.",
         "Today, stress or pressure content and fear or doom content each appeared in 25% of "
         "the 44 Shorts in your feed, a tie.",
@@ -210,11 +210,11 @@ def test_postcheck_tie_still_rejects_invented_numbers():
 @pytest.mark.parametrize(
     "weekly, word",
     [
-        (0.38, "about the same as your past 7 days (38%)"),   # 41% vs 38%: < 5 points
-        (0.30, "higher than your past 7 days (30%)"),
-        (0.60, "lower than your past 7 days (60%)"),
-        (0.45, "about the same as your past 7 days (45%)"),   # 4.5 points
-        (0.47, "lower than your past 7 days (47%)"),          # 5.5 points
+        (0.38, "about the same as the 7 days before today (38%)"),   # 41% vs 38%: < 5 points
+        (0.30, "higher than the 7 days before today (30%)"),
+        (0.60, "lower than the 7 days before today (60%)"),
+        (0.45, "about the same as the 7 days before today (45%)"),   # 4.5 points
+        (0.47, "lower than the 7 days before today (47%)"),          # 5.5 points
     ],
 )
 def test_facts_comparison_bands(weekly, word):
@@ -231,7 +231,7 @@ def test_facts_no_heavier_uses_heavy_share():
     f = facts(analyzed=30, categoryCounts={**ZERO, "uplifting": 15}, heavyCount=0,
               weeklyHeavyShare=0.25)
     assert f["none_heavier"] == "None of today's 30 Shorts clearly contained heavier content."
-    assert f["compared_with_past_7_days"] == "lower than your past 7 days (25%)"
+    assert f["compared_with_past_7_days"] == "lower than the 7 days before today (25%)"
     assert "largest_heavier_category" not in f
 
 
@@ -258,10 +258,10 @@ def test_facts_notable_change_threshold():
     exact = facts(analyzed=50, categoryCounts={**ZERO, "stress": 10, "comparison": 10},
                   heavyCount=15,
                   weeklyShares={**{k: 0.0 for k in ZERO}, "stress": 0.2, "comparison": 0.1})
-    assert exact["notable_change"] == "Comparison & envy: 20% today, 10% on your past 7 days"
+    assert exact["notable_change"] == "Comparison & envy: 20% today, 10% in the 7 days before today"
     # the largest change wins (any of the 7 categories)
     big = facts(weeklyShares={**base_weekly, "comparison": 0.0, "learning": 0.5})
-    assert big["notable_change"] == "Learning: 11% today, 50% on your past 7 days"
+    assert big["notable_change"] == "Learning: 11% today, 50% in the 7 days before today"
 
 
 def test_percent_rounds_halves_up_like_the_extension():
@@ -270,7 +270,7 @@ def test_percent_rounds_halves_up_like_the_extension():
               heavyCount=5, weeklyShares={**{k: 0.0 for k in ZERO}, "fear": 0.125,
                                          "uplifting": 0.125, "learning": 0.125})
     assert f["largest_heavier_category"] == "13% of today's 40 Shorts contained fear or doom content"
-    assert f["compared_with_past_7_days"] == "about the same as your past 7 days (13%)"
+    assert f["compared_with_past_7_days"] == "about the same as the 7 days before today (13%)"
     assert f["lighter_content"] == "uplifting or funny 13%, learning 13%"
     assert "notable_change" not in f
 
@@ -279,7 +279,7 @@ def test_notable_change_ties_use_category_order():
     # stress 30% vs 20% and anger 20% vs 10%: both +10 points → Stress & pressure first.
     f = facts(analyzed=50, categoryCounts={**ZERO, "stress": 15, "anger": 10}, heavyCount=20,
               weeklyShares={**{k: 0.0 for k in ZERO}, "stress": 0.2, "anger": 0.1})
-    assert f["notable_change"] == "Stress & pressure: 30% today, 20% on your past 7 days"
+    assert f["notable_change"] == "Stress & pressure: 30% today, 20% in the 7 days before today"
 
 
 def test_notable_change_uses_displayed_whole_points():
@@ -287,11 +287,11 @@ def test_notable_change_uses_displayed_whole_points():
     # The tie goes to stress (category order), exactly as the extension computes it.
     f = facts(analyzed=1000, categoryCounts={**ZERO, "stress": 296, "anger": 204}, heavyCount=400,
               weeklyShares={**{k: 0.0 for k in ZERO}, "stress": 0.2, "anger": 0.1})
-    assert f["notable_change"] == "Stress & pressure: 30% today, 20% on your past 7 days"
+    assert f["notable_change"] == "Stress & pressure: 30% today, 20% in the 7 days before today"
     # 9.5 points raw → 10 vs 0 displayed → notable (≥ 10 whole points).
     g = facts(analyzed=200, categoryCounts={**ZERO, "sadness": 19}, heavyCount=19,
               weeklyShares={k: 0.0 for k in ZERO})
-    assert g["notable_change"] == "Sadness & loneliness: 10% today, 0% on your past 7 days"
+    assert g["notable_change"] == "Sadness & loneliness: 10% today, 0% in the 7 days before today"
     # 9.4 points raw → 9 displayed → not notable.
     h = facts(analyzed=500, categoryCounts={**ZERO, "sadness": 47}, heavyCount=47,
               weeklyShares={k: 0.0 for k in ZERO})
@@ -302,11 +302,11 @@ def test_about_the_same_uses_displayed_whole_points():
     # 0.445 today (45%) vs 0.40 (40%): 5 displayed points → "higher than", although raw is 4.5.
     f = facts(analyzed=200, categoryCounts={**ZERO, "stress": 89}, heavyCount=89,
               weeklyShares={**{k: 0.0 for k in ZERO}, "stress": 0.40})
-    assert f["compared_with_past_7_days"] == "higher than your past 7 days (40%)"
+    assert f["compared_with_past_7_days"] == "higher than the 7 days before today (40%)"
     # 0.444 today (44%) vs 0.40: 4 points → "about the same as".
     g = facts(analyzed=500, categoryCounts={**ZERO, "stress": 222}, heavyCount=222,
               weeklyShares={**{k: 0.0 for k in ZERO}, "stress": 0.40})
-    assert g["compared_with_past_7_days"] == "about the same as your past 7 days (40%)"
+    assert g["compared_with_past_7_days"] == "about the same as the 7 days before today (40%)"
 
 
 def test_facts_lighter_content_percent():
@@ -318,9 +318,9 @@ def test_facts_lighter_content_percent():
 def test_template_default_day():
     assert template_summary(req()) == (
         "41% of today's 82 Shorts contained stress or pressure content, "
-        "higher than your past 7 days (28%). "
+        "higher than the 7 days before today (28%). "
         "The most common themes were work & hustle and money & investing. "
-        "Uplifting & funny: 24% today, 5% on your past 7 days. " + DISCLAIMER
+        "Uplifting & funny: 24% today, 5% in the 7 days before today. " + DISCLAIMER
     )
 
 
@@ -333,7 +333,7 @@ def test_template_educational_day():
         topThemes=[{"theme": "education", "count": 18}, {"theme": "tech", "count": 9}]))
     assert s == (
         "None of today's 40 Shorts clearly contained heavier content, "
-        "lower than your past 7 days (20%). "
+        "lower than the 7 days before today (20%). "
         "Lighter content: uplifting or funny 25%, learning 60%. "
         "The most common themes were education and tech. " + DISCLAIMER
     )
@@ -351,7 +351,7 @@ def test_template_comparison_heavy_day():
     # The notable change is comparison itself, so it is not repeated.
     assert s == (
         "42% of today's 50 Shorts contained comparison or envy content, "
-        "higher than your past 7 days (30%). "
+        "higher than the 7 days before today (30%). "
         "The most common themes were wealth & luxury and appearance & fitness. "
         "Lighter content: uplifting or funny 18%, learning 4%. " + DISCLAIMER
     )
@@ -385,9 +385,9 @@ def test_template_mixed_day():
     assert s == (
         "Stress or pressure and comparison or envy content were tied: "
         "each in 20% of today's 30 Shorts, "
-        "with heavier content overall higher than your past 7 days (40%). "
+        "with heavier content overall higher than the 7 days before today (40%). "
         "The most common theme was comedy & pranks. "
-        "Comparison & envy: 20% today, 10% on your past 7 days. " + DISCLAIMER
+        "Comparison & envy: 20% today, 10% in the 7 days before today. " + DISCLAIMER
     )
 
 
@@ -424,7 +424,7 @@ def test_summary_route_rejects_unknown_theme(client):
 # ── Post-check filter ────────────────────────────────────────────────────────
 
 GOOD = ("41% of today's 82 Shorts contained stress or pressure content, higher than "
-        "your past 7 days (28%). The most common themes were work & hustle and money & investing.")
+        "the 7 days before today (28%). The most common themes were work & hustle and money & investing.")
 
 
 @pytest.mark.parametrize(
@@ -479,7 +479,7 @@ def test_postcheck_accepts_faithful_rewrite():
     for plain in (
         "Your feed contained stress or pressure content today.",
         "Your Shorts today included stress or pressure content and learning content.",
-        "Uplifting & funny: 24% today, 5% on your past 7 days.",
+        "Uplifting & funny: 24% today, 5% in the 7 days before today.",
     ):
         assert postprocess_model_summary(plain, build_facts(req())) == f"{plain} {DISCLAIMER}"
 
@@ -667,3 +667,43 @@ def test_gemini_not_called_when_nothing_analyzed():
     out = asyncio.run(build_summary(req(analyzed=0)))
     assert out.source == "template" and not models.calls
     assert out.summary == f"No Shorts analyzed yet today. {DISCLAIMER}"
+
+
+# ── One name for the comparison period; no "watched" ─────────────────────────
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        # Old or ambiguous names for the comparison period ("Last 7 days" on the
+        # report includes today; this comparison does not).
+        "41% of today's 82 Shorts contained stress or pressure content, higher than your past 7 days (28%).",
+        "41% of today's 82 Shorts contained stress or pressure content, higher than the past 7 days (28%).",
+        "41% of today's 82 Shorts contained stress or pressure content, higher than last week (28%).",
+        "41% of today's 82 Shorts contained stress or pressure content, higher than this week (28%).",
+        "41% of today's 82 Shorts contained stress or pressure content, higher than the previous seven days (28%).",
+        # The extension knows a Short appeared, not that it was watched.
+        "41% of the 82 Shorts watched today contained stress or pressure content.",
+        "41% of the 82 Shorts viewed today contained stress or pressure content.",
+        "Of the Shorts seen today, 41% contained stress or pressure content.",
+    ],
+)
+def test_postcheck_rejects_other_period_names_and_watch_words(bad):
+    assert postprocess_model_summary(bad, build_facts(req())) is None
+
+
+def test_postcheck_accepts_the_period_name_used_by_the_report():
+    ok = "41% of today's 82 Shorts contained stress or pressure content, higher than the 7 days before today (28%)."
+    assert postprocess_model_summary(ok, build_facts(req())) == f"{ok} {DISCLAIMER}"
+
+
+def test_facts_and_template_name_the_period_and_never_say_watched():
+    f = build_facts(req())
+    text = " ".join(f.facts.values()) + " " + template_summary(req())
+    assert "the 7 days before today" in text
+    for word in ("past 7 days", "last week", "watched", "viewed"):
+        assert word not in text.lower()
+
+
+def test_prompt_names_the_period_and_forbids_watched():
+    assert '"the 7 days before today"' in SUMMARY_SYSTEM_PROMPT
+    assert "watched today" not in SUMMARY_SYSTEM_PROMPT

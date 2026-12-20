@@ -104,9 +104,20 @@ BANNED_PATTERNS = re.compile(
     re.IGNORECASE,
 )
 
+# The comparison period has exactly one name, the same as on the Feed report:
+# the 7 local days before today (today is not included). The report's "Last 7
+# days" panel is a different window (it includes today), so "past 7 days",
+# "last week" and similar names are never used for this one.
+PAST_PERIOD = "the 7 days before today"
+# Any other mention of a 7-day span or a week is rejected by the post-check.
+_PERIOD_RE = re.compile(r"\b(7|seven)\s+days?\b|\bweek(s|ly|end)?\b|\bfortnight\b", re.IGNORECASE)
+
+# The extension only knows that a Short appeared in the feed, never that it was watched.
+_WATCH_RE = re.compile(r"\b(watch(es|ed|ing)?|view(s|ed|ing|er|ers)?|seen)\b", re.IGNORECASE)
+
 # Second-person words are allowed ONLY inside these fixed phrases; they are
 # removed from a lowercase copy before the checks below.
-ALLOWED_YOU_PHRASES: tuple[str, ...] = ("your past 7 days", "your feed", "your shorts")
+ALLOWED_YOU_PHRASES: tuple[str, ...] = ("your feed", "your shorts")
 _YOU_RE = re.compile(r"\b(you|your|yours|yourself|you['’]re)\b", re.IGNORECASE)
 _INFERENCE_RE = re.compile(
     r"\b(because|due to|seem(s|ed)?|suggests?|appears? to|reflects?|indicates?)\b",
@@ -137,8 +148,10 @@ _STRIP_CHARS_RE = re.compile(r"[*_#`\"“”‘’«»]")  # markdown and quotat
 _BULLET_RE = re.compile(r"(^|\n)\s*(?:[-•]|\d+[.)])\s+")
 
 SUMMARY_SYSTEM_PROMPT = """\
-You rewrite a list of FACTS about the YouTube Shorts a person watched today
-into 2 or 3 short, plain sentences for a daily report.
+You rewrite a list of FACTS about the YouTube Shorts that appeared in a
+person's feed today into 2 or 3 short, plain sentences for a daily report.
+The extension knows a Short appeared and was analyzed, not whether anyone
+watched it: never say "watched", "viewed" or "views".
 
 You are describing CONTENT, like a weather report describes weather.
 
@@ -147,8 +160,10 @@ Rules:
 2. Keep each fact's meaning exactly. Do not say "most" unless a fact says so.
 3. The subject is always the Shorts or the feed. Never write about the person's
    feelings, mood, mind, health, behaviour or wellbeing. Use "you"/"your" only in
-   "your feed", "your Shorts" or "your past 7 days". Never explain why
+   "your feed" or "your Shorts". Never explain why
    (no "because", "due to", "seems", "suggests", "reflects", "indicates").
+   Call the earlier period exactly "the 7 days before today"; never "last week",
+   "this week", "the past 7 days" or "your past 7 days".
 4. Never say or imply that the content caused, affected or will affect anything.
 5. Never predict, warn, advise, praise or judge. No "should", "try", "consider".
 6. Never use: anxious, anxiety, depressed, depression, addicted, addiction, toxic,
@@ -196,7 +211,7 @@ def _compare(today: float, weekly: float) -> str:
         word = "higher than"
     else:
         word = "lower than"
-    return f"{word} your past 7 days ({_pct(weekly)}%)"
+    return f"{word} {PAST_PERIOD} ({_pct(weekly)}%)"
 
 
 def _themes_fact(req: SummaryRequest) -> Optional[str]:
@@ -277,7 +292,7 @@ def build_facts(req: SummaryRequest) -> DailyFacts:
             out.notable = best_key
             out.facts["notable_change"] = (
                 f"{CATEGORY_LABELS[best_key]}: {_pct(counts[best_key] / n)}% today, "
-                f"{_pct(weekly[best_key])}% on your past 7 days"
+                f"{_pct(weekly[best_key])}% in {PAST_PERIOD}"
             )
 
     if use_pct:
@@ -383,6 +398,11 @@ def postprocess_model_summary(text: Optional[str], facts: DailyFacts) -> Optiona
     if _YOU_RE.search(rest) or _INFERENCE_RE.search(rest):
         return None
     if _MOST_RE.search(_MOST_COMMON_RE.sub("", text)):
+        return None
+    if _WATCH_RE.search(text):
+        return None
+    # The comparison period keeps its one name (see PAST_PERIOD).
+    if _PERIOD_RE.search(text.lower().replace(PAST_PERIOD, " ")):
         return None
 
     if text[-1] not in ".!?":

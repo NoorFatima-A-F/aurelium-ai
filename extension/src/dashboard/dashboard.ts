@@ -46,6 +46,8 @@ import {
 import { loadSettings } from "../storage/settings";
 import {
   SUMMARY_REFRESH_DELTA,
+  SUMMARY_WORDING,
+  isCurrentCachedSummary,
   shouldRequestSummary,
   type CachedSummary,
   type SummarySource,
@@ -62,6 +64,15 @@ const DISCLAIMER = INSIGHT_DISCLAIMER;
 /** B2: always shown next to today's count, so missing Shorts are never a surprise. */
 const NOT_ANALYZED_NOTE =
   "Only analyzed Shorts are counted. Shorts that appeared while the backend was offline or the AI limit was reached are not included.";
+
+/**
+ * The one name for the comparison period of "Today at a glance": the 7 local
+ * days before today (today excluded). The "Last 7 days" panel is a different
+ * window (it includes today), so this period is never called "past 7 days" or
+ * "last week". The backend summary (services/summarize.py PAST_PERIOD) uses the
+ * same phrase.
+ */
+export const PAST_PERIOD = "the 7 days before today";
 
 /** Lower-case phrases used in sentences ("contained stress or pressure content"). */
 const CATEGORY_PHRASES: Record<CategoryKey, string> = {
@@ -208,10 +219,10 @@ const DIRECTION_WORDS: Record<Direction, string> = {
 };
 
 /** Line 2 sentence (null when not available). */
-function comparisonText(f: InsightFacts, inSummary = false): string | null {
+export function comparisonText(f: InsightFacts, inSummary = false): string | null {
   const c = f.comparison;
   if (!c) return null;
-  const tail = `${DIRECTION_WORDS[c.direction]} your past 7 days (${pct(c.past)}).`;
+  const tail = `${DIRECTION_WORDS[c.direction]} ${PAST_PERIOD} (${pct(c.past)}).`;
   if (c.subject === "heavy") return `Heavier content overall: ${tail}`;
   if (inSummary) return `That is ${tail}`;
   return tail.charAt(0).toUpperCase() + tail.slice(1);
@@ -232,10 +243,10 @@ function themesSentence(f: InsightFacts): string | null {
 }
 
 /** Line 4. */
-function notableText(f: InsightFacts): string | null {
+export function notableText(f: InsightFacts): string | null {
   const c = f.notableChange;
   if (!c) return null;
-  return `${CATEGORY_LABELS[c.key]}: ${pct(c.today)} today, ${pct(c.past)} on your past 7 days.`;
+  return `${CATEGORY_LABELS[c.key]}: ${pct(c.today)} today, ${pct(c.past)} in ${PAST_PERIOD}.`;
 }
 
 /** Line 5. */
@@ -262,8 +273,9 @@ async function readCachedSummary(date: string): Promise<CachedSummary | null> {
   try {
     const key = `aurSummary_${date}`;
     const out = await chrome.storage.local.get(key);
-    const v = out[key] as CachedSummary | undefined;
-    return v && typeof v.text === "string" && typeof v.analyzed === "number" ? v : null;
+    const v: unknown = out[key];
+    // Older wording counts as no cache: it is replaced by a fresh summary.
+    return isCurrentCachedSummary(v) ? v : null;
   } catch {
     return null;
   }
@@ -335,8 +347,8 @@ async function updateSummary(req: SummaryRequest, localText: string): Promise<vo
     // Backend failed: cache the local text as a template so it is not re-requested
     // until the count moves by 10 again (and not within 10 minutes).
     const entry: CachedSummary = res
-      ? { analyzed: req.analyzed, text: res.summary.trim(), source: res.source, at: Date.now() }
-      : { analyzed: req.analyzed, text: localText, source: "template", at: Date.now() };
+      ? { analyzed: req.analyzed, text: res.summary.trim(), source: res.source, at: Date.now(), wording: SUMMARY_WORDING }
+      : { analyzed: req.analyzed, text: localText, source: "template", at: Date.now(), wording: SUMMARY_WORDING };
     await writeCachedSummary(req.date, entry, epoch);
     if (
       epoch === deleteEpoch &&
@@ -400,7 +412,7 @@ function renderInsight(f: InsightFacts): HTMLElement {
   );
   if (f.usePct) {
     const cmp = comparisonText(f);
-    if (cmp) dl.append(insightLine("Compared with your past 7 days", cmp));
+    if (cmp) dl.append(insightLine(`Compared with ${PAST_PERIOD}`, cmp));
     const nc = notableText(f);
     if (nc) dl.append(insightLine("What changed most", nc));
   }
@@ -700,6 +712,12 @@ function renderWeekChart(keys: string[], logs: Record<string, DailyLogEntry[]>):
   host.append(table);
 }
 
+/** "14 Dec – 20 Dec" (local format) for consecutive dailyLog keys, first to last. */
+export function dayRange(keys: string[]): string {
+  const fmt = (k: string) => dateFromKey(k).toLocaleDateString(undefined, { day: "numeric", month: "short" });
+  return `${fmt(keys[0])} – ${fmt(keys[keys.length - 1])}`;
+}
+
 function renderWeekTable(keys14: string[], logs: Record<string, DailyLogEntry[]>): void {
   const host = $("week-table");
   host.replaceChildren();
@@ -715,8 +733,17 @@ function renderWeekTable(keys14: string[], logs: Record<string, DailyLogEntry[]>
   const cell = (count: number, s: Shares) => (s.analyzed ? formatCount(count, s.analyzed) : "–");
 
   const table = el("table", "cmp");
-  table.append(el("caption", "sr-only", "Share of analyzed Shorts per category, this week compared with last week"));
-  const thead = el("thead", "", el("tr", "", el("th", "", "Category"), el("th", "", "Last 7 days"), el("th", "", "7 days before")));
+  table.append(
+    el("caption", "sr-only", "Share of analyzed Shorts per category: the last 7 days, including today, compared with the previous 7 days")
+  );
+  // Each column names its own dates, so neither window can be mistaken for the
+  // insight's "the 7 days before today".
+  const headCell = (label: string, keys: string[]) => el("th", "", label, el("span", "th-dates", dayRange(keys)));
+  const thead = el(
+    "thead",
+    "",
+    el("tr", "", el("th", "", "Category"), headCell("Last 7 days", thisWeekKeys), headCell("Previous 7 days", lastWeekKeys))
+  );
   thead.querySelectorAll("th").forEach((th) => th.setAttribute("scope", "col"));
   const tbody = el("tbody");
   const row = (label: string, a: string, b: string, cls = "") => {
@@ -733,8 +760,8 @@ function renderWeekTable(keys14: string[], logs: Record<string, DailyLogEntry[]>
     el(
       "p",
       "table-note",
-      `${thisWeek.analyzed} Shorts analyzed in the last 7 days` +
-        (lastWeek.analyzed ? `, ${lastWeek.analyzed} in the 7 days before.` : "; no data for the 7 days before.")
+      `${thisWeek.analyzed} Shorts analyzed in the last 7 days (including today)` +
+        (lastWeek.analyzed ? `, ${lastWeek.analyzed} in the previous 7 days.` : "; no data for the previous 7 days.")
     )
   );
 }
