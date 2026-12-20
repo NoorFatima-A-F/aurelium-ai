@@ -14,6 +14,7 @@ Aurelium AI is a Chrome extension with a small backend that runs on the user's o
 |---|---|
 | [index.html](index.html) | The presentation deck. Open it in Chrome. |
 | [PRESENTATION_GUIDE.md](PRESENTATION_GUIDE.md) | Speaker script, slide-by-slide notes, the live demo script and answers to defense questions. |
+| [aurelium-ai-deck.pptx](aurelium-ai-deck.pptx) | A longer PowerPoint version of the deck. |
 
 The code, setup instructions and technical documentation are in the [main README](../README.md) and in [docs/](../docs/), including the [demo runbook](../docs/demo-runbook.md) for the live demo.
 
