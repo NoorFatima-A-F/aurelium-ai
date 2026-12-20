@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurelium AI</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="pop">
+    <header class="pop-head">
+      <span class="mark" aria-hidden="true">✦</span>
+      <div class="pop-head-text">
+        <h1 class="pop-title">Aurelium AI</h1>
+        <p class="pop-site" id="site-line">Checking this tab…</p>
+      </div>
+      <span class="dot" id="status-dot" role="img" aria-label="Status: checking"></span>
+    </header>
+
+    <p class="test-badge" id="test-badge" hidden>
+      Test mode: placeholder scores, not saved to your report
+    </p>
+
+    <section class="block" aria-labelledby="status-h">
+      <h2 class="sr-only" id="status-h">Status</h2>
+      <dl class="rows">
+        <div class="row">
+          <dt>Monitoring</dt>
+          <dd id="monitoring-value">–</dd>
+        </div>
+        <div class="row">
+          <dt>Backend</dt>
+          <dd id="backend-value">Checking…</dd>
+        </div>
+        <div class="row">
+          <dt>Last Short</dt>
+          <dd id="last-value">None yet</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="block" aria-labelledby="session-h">
+      <h2 class="block-title" id="session-h">This session</h2>
+      <div id="session-body" aria-live="polite">
+        <p class="muted">Loading…</p>
+      </div>
+    </section>
+
+    <section class="block controls" aria-label="Controls">
+      <button type="button" class="btn btn-primary" id="toggle-btn">Pause monitoring</button>
+      <div class="btn-pair">
+        <button type="button" class="btn btn-secondary" id="report-btn">Open report</button>
+        <button type="button" class="btn btn-secondary" id="clear-btn"
+          title="Starts a new count for this session. Today's report keeps everything already counted.">Start new session</button>
+      </div>
+      <div class="field">
+        <label for="headsup-select">Heads-up cards</label>
+        <select id="headsup-select" class="select">
+          <option value="off">Off</option>
+          <option value="rare">Rare (1 per session)</option>
+          <option value="normal">Normal (up to 2)</option>
+        </select>
+      </div>
+      <div class="field field-end">
+        <button type="button" class="btn btn-secondary btn-small" id="preview-btn"
+          title="Shows a sample heads-up card on the YouTube Shorts tab. Not based on your feed and not counted.">Preview card</button>
+      </div>
+      <p class="action-status" id="action-status" role="status"></p>
+    </section>
+
+    <footer class="pop-foot">
+      Titles, descriptions and visible comments go to Google's Gemini API through the backend on your
+      computer. Scores describe content, not you.
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
