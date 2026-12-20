@@ -145,7 +145,7 @@ Interactive buttons: **▶ Rate a sample Short** (slide 4; also plays automatica
 - **Visual:** Four layers (Chrome extension → local FastAPI → Gemini → chrome.storage.local) and five measured-fact tiles.
 - **Spoken script:**
   > "The architecture has four parts. The Chrome extension, Manifest V3 in TypeScript, has a content script, a service worker, a popup and the Feed report page. The local backend is FastAPI on 127.0.0.1, port 8787, with three endpoints: /api/analyze, /api/summary and /health. It paces calls to 14 per minute because Gemini's free tier allows about 15. Gemini is the only external service. Storage is chrome.storage.local: derived numbers only, never titles, comments or video IDs, deleted after 30 days, with a 'Delete my data' button. There are no accounts and no server of ours.
-  > What we measured on real YouTube: 7 to 24 milliseconds of extension overhead per Short before the AI call; a Gemini call usually takes about 1 to 1.7 seconds; and in a real scrolling test, 23 of 26 Shorts were logged. Rate-limited Shorts are queued and retried. The project has about 280 automated tests."
+  > What we measured on real YouTube: 7 to 24 milliseconds of extension overhead per Short before the AI call; a Gemini call usually takes about 1 to 1.7 seconds; and in a real scrolling test, 23 of 26 Shorts were logged. Rate-limited Shorts are queued and retried. The project has about 360 automated tests."
 - **Talking points:** Each pilot user uses their own free Gemini key (quota is per key). The model name and prompt version are stored with every rating.
 
 ### Slide 7 — What the user sees

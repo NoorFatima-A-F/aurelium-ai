@@ -893,7 +893,7 @@
             <div class="frost-card stat-tile"><div class="big">~1–1.7 s</div><div class="desc">typical Gemini call; the rating arrives while the Short plays</div></div>
             <div class="frost-card stat-tile"><div class="big">23 of 26</div><div class="desc">scrolled Shorts logged in a real-YouTube test</div></div>
             <div class="frost-card stat-tile"><div class="big">14 / min</div><div class="desc">pacing under the ~15/min free-tier limit; rate-limited Shorts are queued and retried</div></div>
-            <div class="frost-card stat-tile"><div class="big">about 280</div><div class="desc">automated tests across backend and extension</div></div>
+            <div class="frost-card stat-tile"><div class="big">about 360</div><div class="desc">automated tests across backend and extension</div></div>
           </div>
         </div>
 
@@ -1467,7 +1467,7 @@
         <h4 style="color:#fff; margin-bottom:8px;">Slide 6 — Architecture</h4>
         <span class="note-tag">Spoken script</span>
         <p>"The architecture has four parts. The Chrome extension — Manifest V3, TypeScript — has a content script, a service worker, a popup and the Feed report page. The local backend is FastAPI on 127.0.0.1, port 8787, with three endpoints: /api/analyze, /api/summary and /health. It paces calls to 14 per minute because Gemini's free tier allows about 15. Gemini is the only external service. Storage is chrome.storage.local: derived numbers only, never titles, comments or video IDs, deleted after 30 days, and a 'Delete my data' button. There are no accounts and no server of ours.</p>
-        <p>What we measured on real YouTube: 7 to 24 milliseconds of extension overhead per Short before the AI call; a Gemini call usually takes about 1 to 1.7 seconds; and in a real scrolling test, 23 of 26 Shorts were logged. Rate-limited Shorts are queued and retried. The project has about 280 automated tests."</p>
+        <p>What we measured on real YouTube: 7 to 24 milliseconds of extension overhead per Short before the AI call; a Gemini call usually takes about 1 to 1.7 seconds; and in a real scrolling test, 23 of 26 Shorts were logged. Rate-limited Shorts are queued and retried. The project has about 360 automated tests."</p>
       `,
       7: `
         <h4 style="color:#fff; margin-bottom:8px;">Slide 7 — What the user sees</h4>

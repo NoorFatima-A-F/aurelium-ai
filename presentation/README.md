@@ -52,6 +52,6 @@ Speaker notes for every slide are in [PRESENTATION_GUIDE.md](PRESENTATION_GUIDE.
 - **AI:** Google Gemini (`gemini-3.1-flash-lite`) with a written rubric. No trained or fine-tuned model.
 - **Privacy:** no accounts and no project server. Only derived numbers are stored, in the user's browser, for 30 days.
 - **AI consistency study (19 Dec 2026, not an accuracy study):** Gemini vs Claude on the same text and the same definitions; 44 Shorts compared (46 collected from a Pakistan YouTube Shorts feed on 19 Dec 2026; 2 excluded because both models marked them as having insufficient context). Same dominant category for 84%, exactly the same clearly present categories for 77%. Heavier content was uncommon in this sample: only 4 of 44 Shorts had a heavier category clearly present for either model, so much of the per-category and heavier-content agreement comes from both models saying "not present". The dominant-category (84%) and full-agreement (77%) figures are the more informative ones. Claude is not ground truth. Details: [docs/consistency-study.md](../docs/consistency-study.md).
-- **Tests:** about 280 automated tests (backend, evaluation scripts, extension).
+- **Tests:** about 360 automated tests (backend, evaluation scripts, extension).
 - **Pilot:** about 5 users (friends and classmates). A university MVP, not a commercial product.
 - **Not a medical device.** It describes content, not people.

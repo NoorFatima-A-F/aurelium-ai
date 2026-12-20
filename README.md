@@ -197,7 +197,7 @@ Method, metrics and limitations: [docs/consistency-study.md](docs/consistency-st
 
 ## Tests
 
-About 280 automated tests: 138 backend tests and 26 evaluation tests (pytest), and 113 extension tests (vitest).
+About 360 automated tests: 181 backend tests and 26 evaluation tests (pytest), and 154 extension tests (vitest).
 
 **Backend (pytest):**
 ```
