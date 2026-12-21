@@ -171,7 +171,7 @@ We count a category as **clearly present** when its score is **0.5 or more**, th
 ### 1. Get the code
 
 ```
-git clone https://github.com/<your-account>/aurelium-ai.git
+git clone https://github.com/NoorFatima-A-F/aurelium-ai.git
 cd aurelium-ai
 ```
 
